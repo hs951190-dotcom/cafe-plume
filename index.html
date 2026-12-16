@@ -552,7 +552,8 @@
         z-index: 80;
         left: 50%;
         right: auto;
-        bottom: max(0.75rem, env(safe-area-inset-bottom));
+        bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 1rem);
+        /* Lift the dock clear of the browser edge and phone gesture area. */
         width: min(42rem, calc(100vw - 1rem));
         max-width: calc(100vw - 1rem);
         min-width: 0;
