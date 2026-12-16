@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Plume — French Delicacies &amp; Book Café | Indiranagar, Bangalore</title>
+
+  <script>
+    // Early-defined SVG fallback generator for local photo slots so inline onerror handlers never throw ReferenceError
+    window.getPhotoFallbackSVG = function (slot) {
+      const labels = {
+        1: '01 · Country Sourdough Sandwiches & Dice',
+        2: '02 · Sage Eucalyptus Bookshelf Nook',
+        3: '03 · Blush Cubby Bookshelf & Pothos',
+        4: '04 · Gallery Wall & Blush Archway',
+        5: '05 · Savory Vegetable Quiche & Café Crème',
+        6: '06 · Ribbed Pendants & Sunlit Salon',
+        7: '07 · Wrought-Iron Window & Books',
+        8: '08 · Dark Chocolate Ganache Tart',
+        9: '09 · Golden Toasted Brioche Egg Melt',
+        10: '10 · Café Plume Glowing Cat Signboard'
+      };
+      const caption = labels[slot] || 'Café Plume · French Delicacies';
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+        <defs>
+          <linearGradient id="plumeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F6F1E9"/>
+            <stop offset="55%" stop-color="#EFE5DC"/>
+            <stop offset="100%" stop-color="#4B8378"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="560" fill="url(#plumeGrad)"/>
+        <rect x="24" y="24" width="752" height="512" rx="18" fill="none" stroke="#D8A7A2" stroke-width="4"/>
+        <circle cx="400" cy="235" r="54" fill="#FBE396" stroke="#3B2E22" stroke-width="4"/>
+        <text x="400" y="244" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#1F2421">PLUME</text>
+        <text x="400" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="bold" fill="#1F2421">${caption}</text>
+        <text x="400" y="370" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="3" fill="#263B36">CAFÉ PLUME · INDIRANAGAR</text>
+      </svg>`;
+    };
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial & Signboard Fonts: Cormorant Garamond, Oswald, Plus Jakarta Sans & Noto Sans Kannada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Kannada:wght@500;700&family=Oswald:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP & ScrollTrigger for Cinematic Scroll Choreography -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Anime.js for SVG Line Drawing, Steam & Mascot Micro-Motion -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — EXTRACTED DIRECTLY FROM CAFÉ PLUME'S INTERIOR & SIGN
+       ========================================================================== */
+    :root {
+      --bg-primary: #F6F1E9;
+      --bg-secondary: #EFE5DC;
+      --bg-elevated: #FCF9F4;
+      --bg-wainscot: #4B8378;
+      --bg-wainscot-deep: #3B6A61;
+      --text-primary: #1F2421;
+      --text-secondary: #4E5853;
+      --text-on-wainscot: #F6F1E9;
+      --accent-sage: #4B8378;
+      --accent-amber: #D99B52;
+      --accent-amber-glow: #FBE396;
+      --accent-blush: #D8A7A2;
+      --accent-blush-light: #E8CEC9;
+      --border-subtle: rgba(31, 36, 33, 0.14);
+      --border-strong: rgba(31, 36, 33, 0.28);
+      --shadow-stoneware: 0 18px 42px -12px rgba(31, 36, 33, 0.14);
+      --shadow-frame: 0 22px 48px -14px rgba(31, 36, 33, 0.22);
+      --cubby-bg: #E7CFCB;
+      --cubby-inner: #DFC3BE;
+      --cubby-shadow: inset 0 8px 18px rgba(78, 56, 53, 0.14);
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: #121917;
+      --bg-secondary: #1A2421;
+      --bg-elevated: #1E2926;
+      --bg-wainscot: #263B36;
+      --bg-wainscot-deep: #1B2C28;
+      --text-primary: #F3ECE1;
+      --text-secondary: #B4C0BA;
+      --text-on-wainscot: #F3ECE1;
+      --accent-sage: #6BA89C;
+      --accent-amber: #E8AD5A;
+      --accent-amber-glow: #F7D47A;
+      --accent-blush: #B88682;
+      --accent-blush-light: #352928;
+      --border-subtle: rgba(243, 236, 225, 0.12);
+      --border-strong: rgba(243, 236, 225, 0.24);
+      --shadow-stoneware: 0 20px 46px -12px rgba(0, 0, 0, 0.52);
+      --shadow-frame: 0 24px 52px -12px rgba(0, 0, 0, 0.65);
+      --cubby-bg: #2A2222;
+      --cubby-inner: #211B1B;
+      --cubby-shadow: inset 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-signboard { font-family: 'Oswald', sans-serif; letter-spacing: 0.08em; }
+    .font-kannada { font-family: 'Noto Sans Kannada', sans-serif; }
+
+    /* ==========================================================================
+       2. TOP FRENCH BOOKMARK SCROLL PROGRESS RIBBON
+       ========================================================================== */
+    .bookmark-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      z-index: 90;
+      background: rgba(75, 131, 120, 0.14);
+      pointer-events: none;
+    }
+
+    .bookmark-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-sage), var(--accent-blush), var(--accent-amber));
+      box-shadow: 0 0 12px rgba(217, 155, 82, 0.55);
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       2B. SCROLL-AWARE GLASS NAVBAR & GLIDING SCROLLSPY PILL
+       ========================================================================== */
+    #mainHeader {
+      transition: background-color 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #mainHeader.header-scrolled {
+      box-shadow: 0 14px 34px -12px rgba(31, 36, 33, 0.18);
+      border-bottom-color: var(--accent-blush);
+    }
+
+    #headerInner {
+      transition: height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #mainHeader.header-scrolled #headerInner {
+      height: 3.65rem;
+    }
+
+    #navScrollSpyPill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 9999px;
+      background-color: var(--accent-blush-light);
+      border: 1px solid var(--accent-blush);
+      transition: transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+                  width 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+                  height 0.42s cubic-bezier(0.34, 1.4, 0.64, 1),
+                  opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+    }
+
+    .nav-spy-link {
+      position: relative;
+      z-index: 1;
+      padding: 0.38rem 0.78rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-spy-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-spy-link.is-active {
+      color: var(--accent-sage);
+      font-weight: 700;
+    }
+
+    /* Mobile Bottom Floating Glass Dock */
+    #mobileFloatingDock {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .mobile-dock-link.is-active {
+      background-color: var(--accent-sage);
+      color: #F6F1E9 !important;
+    }
+
+    /* ==========================================================================
+       4. ARCHITECTURAL WAINSCOTING HERO SPLIT
+       ========================================================================== */
+    .hero-wainscot-canvas {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        var(--bg-primary) 0%,
+        var(--bg-primary) 64%,
+        var(--bg-wainscot) 64%,
+        var(--bg-wainscot) 100%
+      );
+      transition: background 0.5s ease;
+    }
+
+    .wainscot-molding-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 64%;
+      height: 10px;
+      background: linear-gradient(180deg, var(--accent-blush-light), var(--accent-blush));
+      box-shadow: 0 4px 12px rgba(31, 36, 33, 0.14);
+      z-index: 2;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-wainscot-canvas {
+        background: linear-gradient(
+          180deg,
+          var(--bg-primary) 0%,
+          var(--bg-primary) 56%,
+          var(--bg-wainscot) 56%,
+          var(--bg-wainscot) 100%
+        );
+      }
+      .wainscot-molding-rail {
+        top: 56%;
+      }
+    }
+
+    /* ==========================================================================
+       5. GLOWING OUTDOOR SIGNBOARD MEDALLION
+       ========================================================================== */
+    .signboard-medallion {
+      background: radial-gradient(circle at 48% 42%, #FFF9DC 0%, #FBE396 58%, #E7B95D 100%);
+      box-shadow:
+        0 0 0 6px #3B2E22,
+        0 0 38px rgba(247, 212, 122, 0.65),
+        inset 0 0 24px rgba(217, 155, 82, 0.45);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
+    }
+
+    .signboard-medallion:hover {
+      transform: rotate(-3deg) scale(1.04);
+      box-shadow:
+        0 0 0 6px #3B2E22,
+        0 0 54px rgba(247, 212, 122, 0.88),
+        inset 0 0 28px rgba(217, 155, 82, 0.6);
+    }
+
+    /* ==========================================================================
+       6. GALLERY WALL FRAMES, BLUSH ARCHWAY & CUBE BOOKSHELF
+       ========================================================================== */
+    .museum-frame {
+      background: var(--bg-elevated);
+      border: 6px solid #1F2421;
+      box-shadow: var(--shadow-frame);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    html[data-theme="dark"] .museum-frame {
+      border-color: #0B0F0E;
+    }
+
+    .museum-frame:hover {
+      transform: translateY(-6px) rotate(0.4deg);
+    }
+
+    .archway-portal {
+      border-radius: 9999px 9999px 24px 24px;
+      border: 8px solid var(--accent-blush);
+      box-shadow: var(--shadow-frame);
+      overflow: hidden;
+    }
+
+    .bookshelf-grid-shell {
+      background-color: var(--cubby-bg);
+      border: 10px solid var(--accent-blush);
+      border-radius: 20px;
+      box-shadow: var(--shadow-stoneware);
+    }
+
+    .book-cubby {
+      background-color: var(--cubby-inner);
+      box-shadow: var(--cubby-shadow);
+      border: 3px solid var(--accent-blush);
+      border-radius: 12px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .book-cubby:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(31, 36, 33, 0.22);
+    }
+
+    /* ==========================================================================
+       7. MARQUEE TICKER & FAIRY LIGHT BOKEH
+       ========================================================================== */
+    @keyframes plumeMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-plume-marquee {
+      display: flex;
+      width: max-content;
+      animation: plumeMarquee 32s linear infinite;
+    }
+
+    .animate-plume-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes fairyFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-16px) scale(1.18); opacity: 0.9; }
+    }
+
+    .fairy-bulb {
+      animation: fairyFloat 5.5s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       8. UNIVERSAL BUTTON CLICK RIPPLES, SHEEN, PARTICLES & SLIDING TABS
+       ========================================================================== */
+    .btn-magnetic {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .btn-magnetic::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        110px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.26),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .btn-magnetic:hover::before {
+      opacity: 1;
+    }
+
+    .btn-magnetic:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-magnetic:active {
+      transform: scale(0.95) translateY(1px) !important;
+      transition-duration: 0.08s;
+    }
+
+    .plume-click-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(216, 167, 162, 0.35) 55%, transparent 75%);
+      transform: scale(0);
+      animation: plumeRippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes plumeRippleExpand {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    .plume-click-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 13px;
+      user-select: none;
+      animation: plumeSparkPop 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes plumeSparkPop {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    @keyframes badgeSpringPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.42) rotate(-8deg); }
+      70% { transform: scale(0.9) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .animate-badge-pop {
+      animation: badgeSpringPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Sliding Pill Tab Tracks */
+    .sliding-tab-group {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .sliding-tab-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sliding-tab-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 9999px;
+      background-color: var(--accent-sage);
+      box-shadow: 0 6px 18px -4px rgba(75, 131, 120, 0.45);
+      transition: transform 0.38s cubic-bezier(0.34, 1.35, 0.64, 1),
+                  width 0.38s cubic-bezier(0.34, 1.35, 0.64, 1),
+                  height 0.38s cubic-bezier(0.34, 1.35, 0.64, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sliding-tab-btn {
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.25s ease, transform 0.15s ease;
+    }
+
+    @keyframes roomImageCrossfade {
+      0% { opacity: 0.35; transform: scale(1.04); filter: blur(4px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+    }
+
+    .animate-media-swap {
+      animation: roomImageCrossfade 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEntranceReveal {
+      0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-room-reveal {
+      animation: cardEntranceReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes hotspotRingPulse {
+      0% { box-shadow: 0 0 0 0 rgba(251, 227, 150, 0.75); }
+      70% { box-shadow: 0 0 0 12px rgba(251, 227, 150, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 227, 150, 0); }
+    }
+
+    .hotspot-pulse {
+      animation: hotspotRingPulse 2.2s infinite;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top French Bookmark Scroll Progress Bar -->
+  <div class="bookmark-progress-track" aria-hidden="true">
+    <div id="bookmarkProgressFill" class="bookmark-progress-fill"></div>
+  </div>
+
+  <!-- ==========================================================================
+       TOP ARCHITECTURAL UTILITY BAR (LIGHT/DARK + LIVE STATUS + TRAY + RESERVE)
+       ========================================================================== -->
+  <header id="mainHeader" class="sticky top-0 z-40 backdrop-blur-md border-b"
+          style="background-color: color-mix(in srgb, var(--bg-primary) 86%, transparent); border-color: var(--border-subtle);">
+    <div id="headerInner" class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 2xl:px-8 h-16 flex items-center justify-between gap-2 xl:gap-3">
+      <!-- Brand Identity -->
+      <a href="#top" class="nav-entrance flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full shrink-0 overflow-hidden border-2 border-[#3B2E22] shadow-sm transition-transform duration-500 group-hover:scale-105 bg-[#FBE396]">
+          <img src="data:image/jpeg;base64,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" alt="Official Café Plume signboard logo" class="w-full h-full object-cover object-center" />
+        </div>
+        <div class="leading-tight whitespace-nowrap">
+          <div class="flex items-center gap-2">
+            <span class="font-signboard text-sm sm:text-base font-semibold tracking-wider uppercase">CAFÉ PLUME</span>
+            <span class="font-kannada text-xs opacity-80 hidden sm:inline">ಕೆಫೆ ಪ್ಲುಮ್</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] tracking-widest uppercase opacity-75">French Delicacies · Indiranagar</p>
+        </div>
+      </a>
+
+      <!-- Live Indiranagar Open/Closed Status Pill -->
+      <div class="nav-entrance hidden items-center gap-2 px-3 py-1 rounded-full text-xs border whitespace-nowrap shrink-0"
+           style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+        <span id="liveStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+        <span id="liveStatusText" class="font-medium">Open Daily · 9:30 AM – 10:30 PM · Pet-Friendly</span>
+      </div>
+
+      <!-- Primary Desktop Links with Gliding ScrollSpy Pill -->
+      <nav id="desktopNavTrack" class="nav-entrance hidden 2xl:flex items-center gap-0.5 relative p-1 rounded-full text-xs xl:text-sm font-medium shrink-0">
+        <div id="navScrollSpyPill" aria-hidden="true"></div>
+        <a href="#cube-menu" data-section="cube-menu" class="nav-spy-link">Cube-Shelf Menu</a>
+        <a href="#whole-tarts" data-section="whole-tarts" class="nav-spy-link">Whole Tarts</a>
+        <a href="#interior-walkthrough" data-section="interior-walkthrough" class="nav-spy-link">The Reading Room</a>
+        <a href="#library-shelf" data-section="library-shelf" class="nav-spy-link">Books &amp; Games</a>
+        <a href="#find-us" data-section="find-us" class="nav-spy-link">Indiranagar Map</a>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + Pre-Order Tray + Reserve Nook -->
+      <div class="nav-entrance flex items-center gap-1.5 xl:gap-2 shrink-0 whitespace-nowrap">
+        <!-- Daylight / Midnight Theme Switcher -->
+        <button id="themeToggleBtn"
+                type="button"
+                aria-label="Toggle Daylight and Midnight Reading Room theme"
+                class="btn-magnetic flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer whitespace-nowrap"
+                style="background-color: var(--bg-secondary); border-color: var(--border-strong); color: var(--text-primary);">
+          <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5 shrink-0"></i>
+          <span id="themeLabel" class="hidden xl:inline">Midnight Room</span>
+        </button>
+
+        <!-- Pre-Order Tray Button -->
+        <button type="button"
+                onclick="openTrayDrawer()"
+                aria-label="Open Pre-Order Tray"
+                class="btn-magnetic relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer whitespace-nowrap"
+                style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent-sage);"></i>
+          <span class="hidden md:inline">Tray</span>
+          <span id="trayCountBadge"
+                class="px-1.5 py-0.2 rounded-full text-[11px] font-bold text-[#F6F1E9]"
+                style="background-color: var(--accent-sage);">0</span>
+        </button>
+
+        <!-- Reserve Nook Drawer Trigger -->
+        <button type="button"
+                onclick="openBookingDrawer()"
+                class="btn-magnetic px-3 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-semibold text-[#F6F1E9] shadow-md cursor-pointer whitespace-nowrap"
+                style="background-color: var(--accent-sage);">
+          Reserve a Nook
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile & Tablet Floating Quick-Jump Pill Dock -->
+  <nav id="mobileFloatingDock"
+       aria-label="Mobile section navigation"
+       class="2xl:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 p-1.5 rounded-full backdrop-blur-lg border shadow-2xl max-w-[94vw] overflow-x-auto"
+       style="background-color: color-mix(in srgb, var(--bg-elevated) 90%, transparent); border-color: var(--border-strong);">
+    <a href="#cube-menu" data-section="cube-menu" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Menu</a>
+    <a href="#whole-tarts" data-section="whole-tarts" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Tarts</a>
+    <a href="#interior-walkthrough" data-section="interior-walkthrough" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Rooms</a>
+    <a href="#library-shelf" data-section="library-shelf" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Books</a>
+    <a href="#find-us" data-section="find-us" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Visit</a>
+  </nav>
+
+  <!-- ==========================================================================
+       HERO SECTION: INVERTED WAINSCOTING SPLIT + SIGNBOARD CAT + STAGGERED GALLERY
+       ========================================================================== -->
+  <section id="top" class="hero-wainscot-canvas relative pt-8 pb-20 sm:pt-12 sm:pb-28 overflow-hidden">
+    <!-- Decorative Blush Pink Molding Divider Line -->
+    <div class="wainscot-molding-rail" aria-hidden="true"></div>
+
+    <!-- Ambient Warm Fairy-Light Bokeh Particles -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <span class="fairy-bulb absolute top-12 left-[14%] w-3 h-3 rounded-full bg-[#FBE396] blur-[2px]"></span>
+      <span class="fairy-bulb absolute top-28 right-[22%] w-2.5 h-2.5 rounded-full bg-[#D8A7A2] blur-[1px]" style="animation-delay: 1.4s;"></span>
+      <span class="fairy-bulb absolute top-[48%] left-[44%] w-3.5 h-3.5 rounded-full bg-[#FBE396] blur-[2px]" style="animation-delay: 2.6s;"></span>
+      <span class="fairy-bulb absolute bottom-16 right-[12%] w-3 h-3 rounded-full bg-[#FBE396] blur-[2px]" style="animation-delay: 0.8s;"></span>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- LEFT COLUMN (7 Cols): EDITORIAL TYPOGRAPHY + GLOWING SIGNBOARD EMBLEM -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Top Eyebrow Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium border"
+               style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+            <span class="w-2 h-2 rounded-full bg-[#4B8378]"></span>
+            <span>Indiranagar &amp; Domlur, Bengaluru</span>
+            <span class="opacity-40">•</span>
+            <span class="font-kannada font-semibold">ಕೆಫೆ ಪ್ಲುಮ್</span>
+          </div>
+
+          <!-- Editorial Display Headline -->
+          <div class="space-y-3">
+            <h1 class="hero-stagger font-editorial font-bold tracking-tight leading-[0.96]"
+                style="font-size: clamp(2.85rem, 6vw, 5.2rem);">
+              French Delicacies, <br />
+              <span class="italic font-normal" style="color: var(--accent-sage);">Sourdough &amp; Stories</span> <br />
+              Behind Sage Walls.
+            </h1>
+            <p class="hero-stagger max-w-xl text-base sm:text-lg leading-relaxed opacity-90">
+              Step past our glowing reading-cat signboard into a quiet corner of Indiranagar—where house-baked country sourdough, dark chocolate ganache tarts, and frothy café crème meet floor-to-ceiling bookshelves, Braque prints, and afternoon board games.
+            </p>
+          </div>
+
+          <!-- Interactive Signboard Medallion + Primary Conversion Actions -->
+          <div class="hero-stagger pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+            <!-- Custom SVG Recreation of Café Plume's Actual Glowing Circular Signboard -->
+            <button type="button"
+                    onclick="triggerSignboardPurr()"
+                    title="Click the Café Plume Signboard"
+                    class="signboard-medallion relative w-32 h-32 sm:w-36 sm:h-36 rounded-full flex-shrink-0 flex items-center justify-center p-2 cursor-pointer group">
+              <svg id="plumeSignSvg" viewBox="0 0 220 220" class="w-full h-full">
+                <circle cx="110" cy="110" r="102" fill="none" stroke="#4A3828" stroke-width="1.6" stroke-dasharray="145 24 145 24" />
+                <g fill="#5C4430" opacity="0.85">
+                  <circle cx="38" cy="52" r="4.2" />
+                  <circle cx="52" cy="40" r="4.2" />
+                  <circle cx="54" cy="56" r="4.2" />
+                  <circle cx="168" cy="166" r="4.2" />
+                  <circle cx="182" cy="174" r="4.2" />
+                </g>
+                <text x="110" y="45" text-anchor="middle" fill="#4A3828" font-family="'Noto Sans Kannada', sans-serif" font-size="15" font-weight="700">ಕೆಫೆ ಪ್ಲುಮ್</text>
+                <g transform="translate(52, 54)">
+                  <path id="catTailPath" d="M18,74 C4,54 10,24 22,12 C26,10 28,15 24,22 C16,35 16,56 26,74" fill="#FFFDF5" stroke="#3B2E22" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M32,74 C30,52 38,34 46,28 L45,14 L55,22 C61,20 69,20 75,22 L84,14 L83,28 C92,35 96,52 94,74 Z" fill="#FFFDF5" stroke="#3B2E22" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M32,74 C31,58 36,44 44,38 C49,49 52,61 48,74 Z" fill="#4A3828"/>
+                  <circle cx="57" cy="33" r="2.2" fill="#3B2E22"/>
+                  <circle cx="73" cy="33" r="2.2" fill="#3B2E22"/>
+                  <polygon points="63,38 67,38 65,41" fill="#3B2E22"/>
+                  <line x1="36" y1="36" x2="50" y2="38" stroke="#3B2E22" stroke-width="1.4"/>
+                  <line x1="36" y1="41" x2="50" y2="41" stroke="#3B2E22" stroke-width="1.4"/>
+                  <line x1="80" y1="38" x2="94" y2="36" stroke="#3B2E22" stroke-width="1.4"/>
+                  <line x1="80" y1="41" x2="94" y2="41" stroke="#3B2E22" stroke-width="1.4"/>
+                  <polygon points="52,46 72,53 72,82 52,75" fill="#F6E6B4" stroke="#3B2E22" stroke-width="2.2" stroke-linejoin="round"/>
+                  <polygon points="92,46 72,53 72,82 92,75" fill="#F6E6B4" stroke="#3B2E22" stroke-width="2.2" stroke-linejoin="round"/>
+                  <line x1="57" y1="54" x2="67" y2="57" stroke="#3B2E22" stroke-width="1.3"/>
+                  <line x1="57" y1="60" x2="67" y2="63" stroke="#3B2E22" stroke-width="1.3"/>
+                  <line x1="77" y1="57" x2="87" y2="54" stroke="#3B2E22" stroke-width="1.3"/>
+                  <line x1="77" y1="63" x2="87" y2="60" stroke="#3B2E22" stroke-width="1.3"/>
+                  <path d="M101,67 L119,67 C119,76 115,81 110,81 C105,81 101,76 101,67 Z" fill="#4A3828"/>
+                  <path d="M119,69 C124,69 124,76 119,76" fill="none" stroke="#4A3828" stroke-width="2"/>
+                  <path id="coffeeSteamPath" d="M109,62 C106,57 113,53 109,48 C106,44 112,40 110,36" fill="none" stroke="#4A3828" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="4" y1="75" x2="128" y2="83" stroke="#3B2E22" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+                <text x="110" y="166" text-anchor="middle" fill="#3B2E22" font-family="'Oswald', sans-serif" font-size="23" font-weight="600" letter-spacing="2.5">CAFÉ PLUME</text>
+                <text x="110" y="183" text-anchor="middle" fill="#5C4430" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.2">· French Delicacies ·</text>
+              </svg>
+            </button>
+
+            <!-- Action Buttons on Lower Sage Wainscot -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="https://airmenus.in/cafeplume/order"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-magnetic inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold shadow-lg"
+                   style="background-color: #FBE396; color: #1F2421;">
+                  <span>Order Direct (AirMenus)</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <a href="https://www.zomato.com/bangalore/cafe-plume-indiranagar-bangalore"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-magnetic inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold shadow-lg"
+                   style="background-color: #F6F1E9; color: #1F2421;">
+                  <span>Zomato</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <a href="https://www.swiggy.com/city/bangalore/cafe-plume-indiranagar-domlur-rest615418"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-magnetic inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border shadow-lg"
+                   style="background-color: #1F2421; color: #F6F1E9; border-color: rgba(246,241,233,0.2);">
+                  <span>Swiggy</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+              <p class="text-xs font-medium tracking-wide" style="color: var(--text-on-wainscot);">
+                5, 1st Main Rd, Stage 2, Domlur, Indiranagar · Pet-Friendly French Pâtisserie &amp; Reading Salon ↓
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (5 Cols): ASYMMETRICAL GALLERY WALL PHOTO COLLAGE (REAL PHOTOS ONLY) -->
+        <div class="lg:col-span-5 relative">
+          <div class="grid grid-cols-12 gap-4 items-end">
+            <div class="col-span-8 museum-frame tilt-frame rounded-2xl overflow-hidden aspect-[4/4.6] relative group" data-parallax="0.06">
+              <img src="Screenshot 2026-12-16 182403.jpg"
+                   alt="Café Plume Sage Eucalyptus Bookshelf and Cushioned Banquette"
+                   onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(2));"
+                   class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl backdrop-blur-md text-xs flex items-center justify-between"
+                   style="background: rgba(18, 25, 23, 0.78); color: #F6F1E9;">
+                <span class="font-medium">The Sage Library Wall</span>
+                <span class="opacity-75">Indiranagar</span>
+              </div>
+            </div>
+
+            <div class="col-span-4 space-y-4">
+              <div class="tilt-frame rounded-full p-1.5 shadow-xl border-4 border-[#3B2E22] aspect-square overflow-hidden bg-[#FBE396]" data-parallax="-0.08">
+                <img src="Screenshot 2026-12-16 182801.png"
+                     alt="Café Plume Circular Outdoor Illuminated Signboard"
+                     onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(10));"
+                     class="w-full h-full object-cover rounded-full" />
+              </div>
+
+              <div class="museum-frame tilt-frame rounded-2xl overflow-hidden aspect-square relative group" data-parallax="0.09">
+                <img src="Screenshot 2026-12-16 182742.jpg"
+                     alt="Dark Chocolate Ganache Tart on Speckled Stoneware"
+                     onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(8));"
+                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              </div>
+            </div>
+
+            <div class="col-span-11 col-start-2 -mt-6 z-10 museum-frame tilt-frame rounded-2xl overflow-hidden aspect-[16/8.5] relative group" data-parallax="-0.05">
+              <img src="Screenshot 2026-12-16 182357.jpg"
+                   alt="Artisanal Country Sourdough Sandwiches with Slaw and Board Game Dice"
+                   onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(1));"
+                   class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-semibold shadow"
+                   style="background-color: var(--bg-primary); color: var(--text-primary);">
+                House Sourdough &amp; Tabletop Dice
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FRENCH BAKERY RECEIPT MARQUEE TICKER (MAGIC UI STYLE)
+       ========================================================================== -->
+  <div class="border-y py-3.5 overflow-hidden select-none"
+       style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+    <div class="animate-plume-marquee flex items-center gap-8 text-xs sm:text-sm font-signboard tracking-widest uppercase">
+      <span>✦ ARTISANAL COUNTRY SOURDOUGH SANDWICHES</span>
+      <span style="color: var(--accent-sage);">✦ SAVORY FRENCH VEGETABLE QUICHE</span>
+      <span>✦ DARK CHOCOLATE GANACHE TART</span>
+      <span style="color: var(--accent-amber);">✦ FROTHY CAFÉ CRÈME &amp; BUTTER SABLÉS</span>
+      <span>✦ CURATED FRENCH &amp; ENGLISH BOOKSHELVES</span>
+      <span style="color: var(--accent-sage);">✦ BOARD GAMES &amp; QUIET READING NOOKS</span>
+      <span>✦ INDIRANAGAR · BENGALURU</span>
+      <span>✦ ARTISANAL COUNTRY SOURDOUGH SANDWICHES</span>
+      <span style="color: var(--accent-sage);">✦ SAVORY FRENCH VEGETABLE QUICHE</span>
+      <span>✦ DARK CHOCOLATE GANACHE TART</span>
+      <span style="color: var(--accent-amber);">✦ FROTHY CAFÉ CRÈME &amp; BUTTER SABLÉS</span>
+      <span>✦ CURATED FRENCH &amp; ENGLISH BOOKSHELVES</span>
+      <span style="color: var(--accent-sage);">✦ BOARD GAMES &amp; QUIET READING NOOKS</span>
+      <span>✦ INDIRANAGAR · BENGALURU</span>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SECTION 2: THE BLUSH-PINK CUBE BOOKSHELF & INTERACTIVE DELICACIES MENU
+       ========================================================================== -->
+  <section id="cube-menu" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div class="space-y-2 max-w-2xl">
+        <span class="text-xs font-signboard uppercase tracking-widest px-3 py-1 rounded-full inline-block"
+              style="background-color: var(--accent-blush-light); color: var(--text-primary);">
+          Inspired by Our Blush Cubby Shelving
+        </span>
+        <h2 class="font-editorial font-bold text-4xl sm:text-5xl leading-tight">
+          French Delicacies &amp; <span class="italic font-normal" style="color: var(--accent-sage);">Stoneware Plates</span>
+        </h2>
+        <p class="text-sm sm:text-base opacity-80">
+          Every dish below is photographed directly on our charcoal bistro tables—served on speckled stoneware with fresh garden slaw, raw demerara sugar pots, or house-baked sablés. Add items directly to your Pre-Order Tray or inspect tasting notes.
+        </p>
+      </div>
+
+      <!-- Interactive Filter Tabs with Gliding Pill Indicator -->
+      <div id="menuFilterTrack" class="sliding-tab-group gap-1.5 p-1.5 rounded-full border"
+           style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+        <div id="menuTabPill" class="sliding-tab-indicator"></div>
+        <button type="button" data-filter="all" onclick="filterMenu('all', this)"
+                class="menu-filter-btn sliding-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                style="color: #F6F1E9;">All (20)</button>
+        <button type="button" data-filter="savory" onclick="filterMenu('savory', this)"
+                class="menu-filter-btn sliding-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">Croques &amp; Quiches</button>
+        <button type="button" data-filter="tartes" onclick="filterMenu('tartes', this)"
+                class="menu-filter-btn sliding-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">3" Tartes</button>
+        <button type="button" data-filter="cakes" onclick="filterMenu('cakes', this)"
+                class="menu-filter-btn sliding-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">Cakes &amp; Cookies</button>
+        <button type="button" data-filter="coffee" onclick="filterMenu('coffee', this)"
+                class="menu-filter-btn sliding-tab-btn px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">Brews &amp; Pantry</button>
+      </div>
+    </div>
+
+    <div class="bookshelf-grid-shell p-4 sm:p-6 lg:p-8">
+      <div id="menuCubbyGrid" class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 2B: WHOLE TART & GATHERING PRE-ORDER STUDIO (SUR COMMANDE)
+       ========================================================================== -->
+  <section id="whole-tarts" class="py-16 sm:py-24 border-t"
+           style="border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="whole-tart-reveal rounded-3xl p-6 sm:p-10 lg:p-12 border grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+           style="background-color: var(--bg-elevated); border-color: var(--border-strong); box-shadow: var(--shadow-stoneware);">
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="museum-frame tilt-frame rounded-2xl overflow-hidden aspect-[4/3.4] relative">
+            <img id="customTartImg"
+                 src="Screenshot 2026-12-16 182742.jpg"
+                 alt="Whole Dark Chocolate Ganache Tart Sur Commande"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(8));"
+                 class="w-full h-full object-cover transition-all duration-500" />
+            <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md"
+                 style="background: rgba(18,25,23,0.82); color: #FBE396;">
+              Baked Fresh to Order · Indiranagar Kitchen
+            </div>
+          </div>
+          <p class="text-xs opacity-75 italic">
+            * Every whole tart and quiche is hand-crimped in small batches using real couverture chocolate, cultured butter, and farm eggs. 6 hours notice recommended.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-2">
+            <span class="text-xs font-signboard uppercase tracking-widest px-3 py-1 rounded-full inline-block"
+                  style="background-color: var(--accent-blush-light); color: var(--text-primary);">
+              Sur Commande · Celebrations &amp; Office Brunches
+            </span>
+            <h2 class="font-editorial font-bold text-3xl sm:text-5xl">
+              Order a Whole <span class="italic font-normal" style="color: var(--accent-sage);">French Tart or Platter</span>
+            </h2>
+            <p class="text-sm sm:text-base opacity-80">
+              Hosting an intimate dinner in Indiranagar or bringing French pâtisserie to your studio? Customize your whole bake below and add it straight to your pickup tray.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-xs font-signboard uppercase tracking-wider opacity-75">1. Choose Your Whole Bake / Gift Box</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="selectCustomBake('choco-orange-cake', this)"
+                      class="custom-bake-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer"
+                      style="background-color: var(--accent-sage); color: #F6F1E9; border-color: var(--accent-sage);">
+                <div class="font-editorial font-bold text-lg">Whole Choco Orange Cake</div>
+                <div class="text-xs opacity-85 mt-0.5">500g Celebration · ₹1,500</div>
+              </button>
+              <button type="button" onclick="selectCustomBake('lemon-blueberry-cake', this)"
+                      class="custom-bake-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer"
+                      style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+                <div class="font-editorial font-bold text-lg">Whole Lemon Blueberry Cake</div>
+                <div class="text-xs opacity-75 mt-0.5">500g Génoise · ₹1,500</div>
+              </button>
+              <button type="button" onclick="selectCustomBake('macaron-box', this)"
+                      class="custom-bake-btn p-3.5 rounded-2xl border text-left transition-all cursor-pointer"
+                      style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+                <div class="font-editorial font-bold text-lg">Box of 6 French Macarons</div>
+                <div class="text-xs opacity-75 mt-0.5">Raspberry, Lemon-Mint, Choco · ₹470</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-signboard uppercase tracking-wider opacity-75 mb-1.5">2. Handwritten Parchment Note</label>
+              <input id="customBakeNote" type="text" placeholder="e.g. Joyeux Anniversaire, Ananya!"
+                     class="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+                     style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--text-primary);" />
+            </div>
+            <div>
+              <label class="block text-xs font-signboard uppercase tracking-wider opacity-75 mb-1.5">3. Preferred Pickup Slot</label>
+              <select id="customBakeSlot" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+                      style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--text-primary);">
+                <option value="Today · 5:00 PM Evening Tea">Today · 5:00 PM Evening Tea</option>
+                <option value="Tomorrow · 11:30 AM Brunch">Tomorrow · 11:30 AM Brunch</option>
+                <option value="Tomorrow · 4:30 PM Patisserie">Tomorrow · 4:30 PM Pâtisserie</option>
+                <option value="Weekend · 12:30 PM Gathering">Weekend · 12:30 PM Gathering</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider opacity-70 block">Estimated Total</span>
+              <span id="customBakePrice" class="font-editorial font-bold text-3xl">₹1,500</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="addCustomBakeToTray(this)"
+                      class="btn-magnetic inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-[#F6F1E9] shadow-lg cursor-pointer"
+                      style="background-color: var(--accent-sage);">
+                <i data-lucide="cake-slice" class="w-4 h-4"></i>
+                <span>Add to Tray</span>
+              </button>
+              <a href="https://wa.me/919591942490?text=Bonjour%20Caf%C3%A9%20Plume!%20I%20would%20like%20to%20pre-order%20a%20whole%20cake."
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-magnetic inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold border cursor-pointer"
+                 style="border-color: var(--border-strong);">
+                <span>WhatsApp +91 95919 42490</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 3: INTERACTIVE 3-ROOM ATMOSPHERE WALKTHROUGH (HOTSPOTS ON REAL PHOTOS)
+       ========================================================================== -->
+  <section id="interior-walkthrough" class="py-20 sm:py-28 border-y"
+           style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-signboard uppercase tracking-widest" style="color: var(--accent-sage);">
+            Step Inside Before You Visit
+          </span>
+          <h2 class="font-editorial font-bold text-4xl sm:text-5xl">
+            Explore Our <span class="italic font-normal">Indiranagar Rooms</span>
+          </h2>
+          <p class="text-sm sm:text-base opacity-80">
+            Switch between our three actual dining spaces and tap the glowing amber pins to discover the books, artwork, lighting, and seating waiting for you.
+          </p>
+        </div>
+
+        <div id="roomTabTrack" class="sliding-tab-group gap-1.5 p-1.5 rounded-full border"
+             style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+          <div id="roomTabPill" class="sliding-tab-indicator"></div>
+          <button type="button" onclick="switchRoom('sage-nook', this)"
+                  class="room-tab-btn sliding-tab-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                  style="color: #F6F1E9;">01 · Sage Bookshelf</button>
+          <button type="button" onclick="switchRoom('gallery-arch', this)"
+                  class="room-tab-btn sliding-tab-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">02 · Gallery &amp; Archway</button>
+          <button type="button" onclick="switchRoom('window-salon', this)"
+                  class="room-tab-btn sliding-tab-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">03 · Sunlit Window Salon</button>
+        </div>
+      </div>
+
+      <div class="room-walkthrough-reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div id="roomStageFrame" class="lg:col-span-8 museum-frame rounded-3xl overflow-hidden relative aspect-[16/10.5]">
+          <img id="roomStageImg"
+               src="Screenshot 2026-12-16 182403.jpg"
+               alt="Café Plume Sage Bookshelf Nook"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(2));"
+               class="w-full h-full object-cover transition-all duration-500" />
+          <div id="roomHotspotsLayer" class="absolute inset-0"></div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-6">
+          <div class="p-6 sm:p-7 rounded-3xl border space-y-4"
+               style="background-color: var(--bg-elevated); border-color: var(--border-subtle); box-shadow: var(--shadow-stoneware);">
+            <div class="flex items-center justify-between">
+              <span id="roomBadge" class="text-xs font-signboard uppercase tracking-widest px-3 py-1 rounded-full"
+                    style="background-color: var(--accent-blush-light); color: var(--text-primary);">
+                Room 01 / 03
+              </span>
+              <span class="text-xs opacity-70">Tap pins on photo</span>
+            </div>
+
+            <h3 id="roomTitle" class="font-editorial font-bold text-3xl">The Sage Eucalyptus Bookshelf</h3>
+            <p id="roomDesc" class="text-sm leading-relaxed opacity-85">
+              Anchored by deep sage-teal built-in shelving packed with French &amp; English paperbacks, illustrated cat editions, and embroidered cushions along the banquette.
+            </p>
+
+            <div class="p-4 rounded-2xl border-l-4 space-y-1"
+                 style="background-color: var(--bg-secondary); border-left-color: var(--accent-amber);">
+              <div class="text-xs font-signboard uppercase tracking-wider" style="color: var(--accent-sage);" id="hotspotLabel">
+                PIN HIGHLIGHT · CURATED SHELVES
+              </div>
+              <p class="text-xs sm:text-sm font-medium" id="hotspotDetail">
+                Browse titles like Le Routard, art monographs, and graphic novels—completely free to read at your table over coffee.
+              </p>
+            </div>
+
+            <button type="button"
+                    onclick="openBookingDrawerWithRoom()"
+                    class="btn-magnetic w-full py-3 rounded-full text-sm font-semibold text-[#F6F1E9] cursor-pointer"
+                    style="background-color: var(--accent-sage);">
+              Reserve a Table in This Room
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" onclick="switchRoom('sage-nook', document.querySelectorAll('.room-tab-btn')[0])"
+                    class="rounded-xl overflow-hidden border-2 aspect-[4/3] cursor-pointer hover:opacity-90"
+                    style="border-color: var(--accent-sage);">
+              <img src="Screenshot 2026-12-16 182403.jpg" alt="Sage Nook"
+                   onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(2));"
+                   class="w-full h-full object-cover" />
+            </button>
+            <button type="button" onclick="switchRoom('gallery-arch', document.querySelectorAll('.room-tab-btn')[1])"
+                    class="rounded-xl overflow-hidden border-2 aspect-[4/3] cursor-pointer hover:opacity-90"
+                    style="border-color: var(--border-subtle);">
+              <img src="Screenshot 2026-12-16 182635.jpg" alt="Gallery Wall & Archway"
+                   onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(4));"
+                   class="w-full h-full object-cover" />
+            </button>
+            <button type="button" onclick="switchRoom('window-salon', document.querySelectorAll('.room-tab-btn')[2])"
+                    class="rounded-xl overflow-hidden border-2 aspect-[4/3] cursor-pointer hover:opacity-90"
+                    style="border-color: var(--border-subtle);">
+              <img src="Screenshot 2026-12-16 182729.jpg" alt="Sunlit Grille Window"
+                   onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(7));"
+                   class="w-full h-full object-cover" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 3B: THE READING ROOM LIBRARY & TABLETOP BOARD-GAME SHELF INDEX
+       ========================================================================== -->
+  <section id="library-shelf" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div class="space-y-2 max-w-2xl">
+        <span class="text-xs font-signboard uppercase tracking-widest px-3 py-1 rounded-full inline-block"
+              style="background-color: var(--accent-blush-light); color: var(--text-primary);">
+          Complimentary at Every Table
+        </span>
+        <h2 class="font-editorial font-bold text-4xl sm:text-5xl">
+          The Bookshelf &amp; <span class="italic font-normal" style="color: var(--accent-sage);">Board-Game Index</span>
+        </h2>
+        <p class="text-sm sm:text-base opacity-80">
+          Spotted on our blush-pink and sage-teal shelves: French travelogues, modern art monographs, cat illustrations, and classic tabletop dice games. Pick one to hold for your visit.
+        </p>
+      </div>
+
+      <div id="shelfTabTrack" class="sliding-tab-group gap-1.5 p-1.5 rounded-full border"
+           style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+        <div id="shelfTabPill" class="sliding-tab-indicator"></div>
+        <button type="button" onclick="filterShelf('all', this)"
+                class="shelf-filter-btn sliding-tab-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                style="color: #F6F1E9;">All Shelf Picks</button>
+        <button type="button" onclick="filterShelf('french', this)"
+                class="shelf-filter-btn sliding-tab-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">French &amp; Art</button>
+        <button type="button" onclick="filterShelf('games', this)"
+                class="shelf-filter-btn sliding-tab-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">Board Games &amp; Dice</button>
+      </div>
+    </div>
+
+    <div id="shelfCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div data-shelf="french" class="shelf-item p-5 rounded-2xl border flex flex-col justify-between space-y-4"
+           style="background-color: var(--bg-elevated); border-color: var(--border-subtle); box-shadow: var(--shadow-stoneware);">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-signboard uppercase px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-blush-light);">French Shelf</span>
+            <span class="opacity-65">Cubby B2</span>
+          </div>
+          <h3 class="font-editorial font-bold text-2xl">Le Routard &amp; Paris Guides</h3>
+          <p class="text-xs sm:text-sm opacity-80">Illustrated French travel companions and neighborhood walks through Montmartre and Saint-Germain.</p>
+        </div>
+        <button type="button" onclick="holdShelfItem('Le Routard & Paris Guides', this)"
+                class="btn-magnetic w-full py-2.5 rounded-full text-xs font-semibold border cursor-pointer"
+                style="border-color: var(--accent-sage); color: var(--accent-sage);">
+          Hold Book for My Nook
+        </button>
+      </div>
+
+      <div data-shelf="french" class="shelf-item p-5 rounded-2xl border flex flex-col justify-between space-y-4"
+           style="background-color: var(--bg-elevated); border-color: var(--border-subtle); box-shadow: var(--shadow-stoneware);">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-signboard uppercase px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-blush-light);">Illustration</span>
+            <span class="opacity-65">Sage Wall</span>
+          </div>
+          <h3 class="font-editorial font-bold text-2xl">La Vie des Chats &amp; Zou</h3>
+          <p class="text-xs sm:text-sm opacity-80">Whimsical feline art books and French illustrated classics that inspired our reading-cat signboard.</p>
+        </div>
+        <button type="button" onclick="holdShelfItem('La Vie des Chats & Zou', this)"
+                class="btn-magnetic w-full py-2.5 rounded-full text-xs font-semibold border cursor-pointer"
+                style="border-color: var(--accent-sage); color: var(--accent-sage);">
+          Hold Book for My Nook
+        </button>
+      </div>
+
+      <div data-shelf="french" class="shelf-item p-5 rounded-2xl border flex flex-col justify-between space-y-4"
+           style="background-color: var(--bg-elevated); border-color: var(--border-subtle); box-shadow: var(--shadow-stoneware);">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-signboard uppercase px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-blush-light);">Culinary &amp; Art</span>
+            <span class="opacity-65">Cubby A1</span>
+          </div>
+          <h3 class="font-editorial font-bold text-2xl">Ottolenghi &amp; MAM Monographs</h3>
+          <p class="text-xs sm:text-sm opacity-80">Thick hardcover culinary essays alongside Musée d'Art Moderne exhibition catalogues.</p>
+        </div>
+        <button type="button" onclick="holdShelfItem('Ottolenghi & MAM Monographs', this)"
+                class="btn-magnetic w-full py-2.5 rounded-full text-xs font-semibold border cursor-pointer"
+                style="border-color: var(--accent-sage); color: var(--accent-sage);">
+          Hold Book for My Nook
+        </button>
+      </div>
+
+      <div data-shelf="games" class="shelf-item p-5 rounded-2xl border flex flex-col justify-between space-y-4"
+           style="background-color: var(--bg-elevated); border-color: var(--border-subtle); box-shadow: var(--shadow-stoneware);">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-signboard uppercase px-2.5 py-0.5 rounded-full" style="background-color: var(--accent-amber-glow); color: #1F2421;">Tabletop Box</span>
+            <span class="opacity-65">Window Sill</span>
+          </div>
+          <h3 class="font-editorial font-bold text-2xl">Classic Dice, Pawns &amp; Ludo</h3>
+          <p class="text-xs sm:text-sm opacity-80">Wooden pawns, spotted dice, and slow-afternoon board games for two or four across our charcoal tables.</p>
+        </div>
+        <button type="button" onclick="holdShelfItem('Classic Dice, Pawns & Ludo Set', this)"
+                class="btn-magnetic w-full py-2.5 rounded-full text-xs font-semibold border cursor-pointer"
+                style="border-color: var(--accent-sage); color: var(--accent-sage);">
+          Request Game at Table
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 4: INTERACTIVE BOOK & BREW PAIRING WIDGET + ARCHWAY STORY
+       ========================================================================== -->
+  <section id="pairing-section" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <div class="lg:col-span-5 archway-reveal">
+        <div class="archway-portal tilt-frame aspect-[3/4.1] relative">
+          <img src="Screenshot 2026-12-16 182635.jpg"
+               alt="Café Plume Blush Pink Archway and Parisian Gallery Wall"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(4));"
+               class="w-full h-full object-cover" />
+          <div class="absolute bottom-4 inset-x-4 p-4 rounded-2xl backdrop-blur-md text-center"
+               style="background: rgba(18, 25, 23, 0.82); color: #F6F1E9;">
+            <p class="font-editorial italic text-lg">“Where Hans Hartung &amp; Braque meet Bangalore drizzle.”</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-6">
+        <div class="space-y-2">
+          <span class="text-xs font-signboard uppercase tracking-widest px-3 py-1 rounded-full inline-block"
+                style="background-color: var(--accent-blush-light); color: var(--text-primary);">
+            Interactive Sommelier &amp; Librarian
+          </span>
+          <h2 class="font-editorial font-bold text-4xl sm:text-5xl">
+            Find Your <span class="italic font-normal" style="color: var(--accent-sage);">Book &amp; Tart Pairing</span>
+          </h2>
+          <p class="text-sm sm:text-base opacity-80">
+            Select your afternoon mood in Indiranagar and we’ll match a delicacy from our kitchen with a title from our shelves.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" onclick="selectMood('rainy', this)"
+                  class="mood-btn p-4 rounded-2xl border text-left transition-all cursor-pointer"
+                  style="background-color: var(--accent-sage); color: #F6F1E9; border-color: var(--accent-sage);">
+            <div class="text-xs font-signboard uppercase opacity-80">Mood 01</div>
+            <div class="font-editorial font-bold text-xl mt-0.5">Rainy Bangalore Afternoon</div>
+          </button>
+
+          <button type="button" onclick="selectMood('brunch', this)"
+                  class="mood-btn p-4 rounded-2xl border text-left transition-all cursor-pointer"
+                  style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+            <div class="text-xs font-signboard uppercase opacity-70">Mood 02</div>
+            <div class="font-editorial font-bold text-xl mt-0.5">Slow Sunday Brunch</div>
+          </button>
+
+          <button type="button" onclick="selectMood('boardgame', this)"
+                  class="mood-btn p-4 rounded-2xl border text-left transition-all cursor-pointer"
+                  style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+            <div class="text-xs font-signboard uppercase opacity-70">Mood 03</div>
+            <div class="font-editorial font-bold text-xl mt-0.5">Board Games &amp; Catch-Up</div>
+          </button>
+        </div>
+
+        <div id="pairingResultCard" class="p-6 sm:p-8 rounded-3xl border grid grid-cols-1 sm:grid-cols-12 gap-6 items-center"
+             style="background-color: var(--bg-elevated); border-color: var(--border-strong); box-shadow: var(--shadow-stoneware);">
+          <div class="sm:col-span-5 rounded-2xl overflow-hidden aspect-square">
+            <img id="pairingDishImg"
+                 src="Screenshot 2026-12-16 182742.jpg"
+                 alt="Recommended Delicacy"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(8));"
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="sm:col-span-7 space-y-3">
+            <div class="text-xs font-signboard uppercase tracking-widest" style="color: var(--accent-amber);">
+              CURATED PAIRING RECOMMENDATION
+            </div>
+            <h3 id="pairingTitle" class="font-editorial font-bold text-2xl sm:text-3xl">
+              Eggless Dark Chocolate Tart + Craft Hot Chocolate
+            </h3>
+            <p id="pairingBook" class="text-xs font-semibold px-3 py-1.5 rounded-lg inline-block"
+               style="background-color: var(--bg-secondary);">
+              📖 Shelf Pick: French Illustrated Essays &amp; Georges Braque Monograph
+            </p>
+            <p id="pairingReason" class="text-sm opacity-85 leading-relaxed">
+              Velvety Belgian dark chocolate ganache paired with Indian craft hot chocolate while rain taps against our wrought-iron window grilles.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <button type="button" id="pairingAddBtn" onclick="addPairingToTray(this)"
+                      class="btn-magnetic px-4 py-2 rounded-full text-xs font-semibold text-[#F6F1E9] cursor-pointer"
+                      style="background-color: var(--accent-sage);">
+                + Add Pairing to Tray
+              </button>
+              <a href="https://airmenus.in/cafeplume/order"
+                 target="_blank" rel="noopener noreferrer"
+                 class="btn-magnetic px-4 py-2 rounded-full text-xs font-semibold border"
+                 style="border-color: var(--border-strong);">
+                Order Direct on AirMenus
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 4B: GALLERY WALL & @PLUME.DELICACIES VISUAL JOURNAL
+       ========================================================================== -->
+  <section class="py-16 sm:py-24 border-t"
+           style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-signboard uppercase tracking-widest" style="color: var(--accent-sage);">
+            Frames From Our Salon
+          </span>
+          <h2 class="font-editorial font-bold text-3xl sm:text-5xl mt-1">
+            Life Inside <span class="italic font-normal">@plume.delicacies</span>
+          </h2>
+        </div>
+        <a href="https://www.instagram.com/plume.delicacies/?hl=en"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-magnetic inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border self-start sm:self-auto"
+           style="background-color: var(--bg-elevated); border-color: var(--border-strong);">
+          <i data-lucide="instagram" class="w-4 h-4" style="color: var(--accent-blush);"></i>
+          <span>Follow @plume.delicacies</span>
+        </a>
+      </div>
+
+      <div class="journal-grid grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <a href="https://www.instagram.com/plume.delicacies/?hl=en" target="_blank" rel="noopener noreferrer"
+           class="journal-card museum-frame tilt-frame rounded-2xl overflow-hidden aspect-square relative group">
+          <img src="Screenshot 2026-12-16 182411.jpg"
+               alt="Blush Pink Cube Shelves with Trailing Pothos and Maneki-neko"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(3));"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent text-[#F6F1E9] text-xs">
+            Fairy lights &amp; trailing pothos on the blush cubbies
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/plume.delicacies/?hl=en" target="_blank" rel="noopener noreferrer"
+           class="journal-card museum-frame tilt-frame rounded-2xl overflow-hidden aspect-square relative group">
+          <img src="Screenshot 2026-12-16 182713.jpg"
+               alt="Ribbed Glass Pendant Lamps and Green Banquette Seating"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(6));"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent text-[#F6F1E9] text-xs">
+            Warm ribbed glass pendants over terrazzo floors
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/plume.delicacies/?hl=en" target="_blank" rel="noopener noreferrer"
+           class="journal-card museum-frame tilt-frame rounded-2xl overflow-hidden aspect-square relative group">
+          <img src="Screenshot 2026-12-16 182649.jpg"
+               alt="French Vegetable Quiche and Cappuccino"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(5));"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent text-[#F6F1E9] text-xs">
+            Afternoon quiche &amp; raw brown sugar service
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/plume.delicacies/?hl=en" target="_blank" rel="noopener noreferrer"
+           class="journal-card museum-frame tilt-frame rounded-2xl overflow-hidden aspect-square relative group">
+          <img src="Screenshot 2026-12-16 182801.png"
+               alt="Café Plume Glowing Cat Signboard"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(10));"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent text-[#F6F1E9] text-xs">
+            Look up for the glowing reading cat in Indiranagar
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 5: VISIT INDIRANAGAR — HOURS, HOUSE NOTES, REVIEWS & EXACT LINKS
+       ========================================================================== -->
+  <section id="find-us" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8"
+           style="background-color: var(--bg-wainscot); color: var(--text-on-wainscot);">
+    <div class="max-w-7xl mx-auto space-y-12">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-signboard uppercase tracking-widest px-3 py-1 rounded-full inline-block bg-black/25">
+            5, 1st Main Rd, Stage 2, Domlur, Indiranagar · Bengaluru 560071
+          </span>
+          <h2 class="font-editorial font-bold text-4xl sm:text-5xl leading-tight">
+            Pull Up a Charcoal Chair &amp; <span class="italic font-normal text-[#FBE396]">Stay Awhile.</span>
+          </h2>
+          <p class="text-sm sm:text-base opacity-90 max-w-lg leading-relaxed">
+            Founded by French home chef &amp; pâtissière Aurélie Lalande, Café Plume brings together artisanal sourdough, Belgian &amp; Indian craft chocolate tarts, pet-friendly AC indoor seating, and floor-to-ceiling books.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-black/20 border border-white/15 space-y-1.5">
+              <div class="text-xs font-signboard uppercase tracking-wider text-[#FBE396]">Café Hours &amp; Direct Line</div>
+              <p class="text-sm font-semibold">Open Daily: 9:30 AM – 10:30 PM</p>
+              <p class="text-xs opacity-85">Call / WhatsApp: <a href="tel:+919591942490" class="underline font-semibold">+91 95919 42490</a></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/20 border border-white/15 space-y-1.5">
+              <div class="text-xs font-signboard uppercase tracking-wider text-[#FBE396]">Pet-Friendly &amp; Reading Salon</div>
+              <p class="text-sm font-semibold">Pets Welcome · Books &amp; Dice Free</p>
+              <p class="text-xs opacity-85">5, 1st Main Rd, Stage 2, Domlur, Indiranagar, Bengaluru 560071</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="https://maps.app.goo.gl/W3T4KVC7TpTXgnk3A"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-magnetic inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold bg-[#FBE396] text-[#1F2421] shadow-lg">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span>Open in Google Maps</span>
+            </a>
+
+            <button type="button"
+                    onclick="copyMapsLink()"
+                    class="btn-magnetic inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border border-white/30 bg-white/10 hover:bg-white/20 cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span id="copyLinkText">Copy Address &amp; Pin</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div class="platform-cards-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="https://airmenus.in/cafeplume/order"
+               target="_blank" rel="noopener noreferrer"
+               class="platform-card btn-magnetic p-5 rounded-2xl bg-[#FBE396] text-[#1F2421] hover:opacity-95 transition-all space-y-2 shadow-lg">
+              <div class="flex items-center justify-between">
+                <span class="font-signboard text-sm tracking-wider uppercase text-[#3B2E22]">#OrderDirect · AirMenus</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </div>
+              <p class="font-editorial text-2xl font-bold">Direct Café Storefront</p>
+              <p class="text-xs opacity-85">Full live menu of Croques, Quiches, 3" Tartes, Tea Cakes, Granola &amp; Pantry Jams.</p>
+            </a>
+
+            <a href="https://www.zomato.com/bangalore/cafe-plume-indiranagar-bangalore"
+               target="_blank" rel="noopener noreferrer"
+               class="platform-card btn-magnetic p-5 rounded-2xl bg-black/20 border border-white/15 hover:bg-black/30 transition-all space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-signboard text-sm tracking-wider uppercase text-[#FBE396]">Zomato Delivery</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </div>
+              <p class="font-editorial text-2xl font-bold">Café Plume, Indiranagar</p>
+              <p class="text-xs opacity-80">Order sourdough sandwiches, quiches &amp; chocolate tarts to your doorstep.</p>
+            </a>
+
+            <a href="https://www.swiggy.com/city/bangalore/cafe-plume-indiranagar-domlur-rest615418"
+               target="_blank" rel="noopener noreferrer"
+               class="platform-card btn-magnetic p-5 rounded-2xl bg-black/20 border border-white/15 hover:bg-black/30 transition-all space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-signboard text-sm tracking-wider uppercase text-[#FBE396]">Swiggy Direct</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </div>
+              <p class="font-editorial text-2xl font-bold">Indiranagar · Domlur</p>
+              <p class="text-xs opacity-80">Fast neighborhood delivery across Indiranagar, Domlur &amp; HAL 2nd Stage.</p>
+            </a>
+
+            <button type="button"
+                    onclick="openBookingDrawer()"
+                    class="platform-card btn-magnetic p-5 rounded-2xl bg-[#F6F1E9] text-[#1F2421] text-left hover:opacity-95 transition-all space-y-2 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-signboard text-sm tracking-wider uppercase text-[#4B8378]">Table Booking</span>
+                <i data-lucide="calendar" class="w-4 h-4 text-[#4B8378]"></i>
+              </div>
+              <p class="font-editorial text-2xl font-bold">Book a Reading Nook</p>
+              <p class="text-xs opacity-75">Pick the sage banquette, window grille bench, or gallery wall table.</p>
+            </button>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-black/20 border border-white/15 space-y-3">
+            <div class="text-xs font-signboard uppercase tracking-wider text-[#FBE396]">Notes From Regulars</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs leading-relaxed">
+              <blockquote class="opacity-90">
+                “The dark chocolate ganache tart and country sourdough sandwiches feel straight out of a Left Bank bistro—and the French book collection is unmatched in Indiranagar.”
+                <footer class="mt-1 font-semibold text-[#FBE396]">— Meera K., Indiranagar</footer>
+              </blockquote>
+              <blockquote class="opacity-90">
+                “Love the sage-green walls, fairy lights, and playing Ludo with dice over frothy café crème on a rainy Sunday afternoon.”
+                <footer class="mt-1 font-semibold text-[#FBE396]">— Rohan &amp; Devika, Domlur</footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER WITH REAL PHOTO STRIP & BILINGUAL SIGNBOARD SIGNATURE
+       ========================================================================== -->
+  <footer class="py-10 px-4 sm:px-6 lg:px-8 border-t text-xs"
+          style="background-color: var(--bg-primary); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-signboard text-sm font-semibold tracking-wider">CAFÉ PLUME · FRENCH DELICACIES</span>
+        <span class="opacity-40">|</span>
+        <span class="font-kannada">ಕೆಫೆ ಪ್ಲುಮ್</span>
+        <span class="opacity-40 hidden md:inline">|</span>
+        <span class="hidden md:inline opacity-75">5, 1st Main Rd, Stage 2, Domlur, Indiranagar · +91 95919 42490</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 opacity-80">
+        <a href="https://airmenus.in/cafeplume/order" target="_blank" rel="noopener noreferrer" class="hover:underline font-semibold">Order Direct</a>
+        <a href="https://maps.app.goo.gl/W3T4KVC7TpTXgnk3A" target="_blank" rel="noopener noreferrer" class="hover:underline">Google Maps</a>
+        <a href="https://www.zomato.com/bangalore/cafe-plume-indiranagar-bangalore" target="_blank" rel="noopener noreferrer" class="hover:underline">Zomato</a>
+        <a href="https://www.swiggy.com/city/bangalore/cafe-plume-indiranagar-domlur-rest615418" target="_blank" rel="noopener noreferrer" class="hover:underline">Swiggy</a>
+        <a href="https://www.instagram.com/plume.delicacies/?hl=en" target="_blank" rel="noopener noreferrer" class="hover:underline">@plume.delicacies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL 1: DISH TASTING NOTES & PAIRING INSPECTOR
+       ========================================================================== -->
+  <div id="dishModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-3xl overflow-hidden border shadow-2xl"
+         style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+      <button type="button" onclick="closeDishModal()"
+              aria-label="Close dish modal"
+              class="btn-magnetic absolute top-4 right-4 z-10 w-9 h-9 rounded-full flex items-center justify-center bg-black/70 text-white hover:bg-black cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12">
+        <div class="sm:col-span-5 aspect-square sm:aspect-auto">
+          <img id="modalDishImg" src="Screenshot 2026-12-16 182357.jpg" alt="Dish preview"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(1));"
+               class="w-full h-full object-cover" />
+        </div>
+        <div class="sm:col-span-7 p-6 sm:p-7 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span id="modalDishTag" class="text-[11px] font-signboard uppercase tracking-widest px-2.5 py-1 rounded-full"
+                  style="background-color: var(--accent-blush-light);">House Delicacy</span>
+            <span id="modalDishPrice" class="font-signboard text-sm font-bold" style="color: var(--accent-sage);">₹340</span>
+          </div>
+          <h3 id="modalDishTitle" class="font-editorial font-bold text-3xl">Dish Title</h3>
+          <p id="modalDishDesc" class="text-sm opacity-85 leading-relaxed"></p>
+
+          <div class="p-3.5 rounded-2xl text-xs space-y-1" style="background-color: var(--bg-secondary);">
+            <div class="font-semibold" style="color: var(--accent-sage);">Suggested Pairing at Café Plume:</div>
+            <div id="modalDishPairing"></div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <button type="button" id="modalAddTrayBtn"
+                    class="btn-magnetic px-4 py-2.5 rounded-full text-xs font-semibold text-[#F6F1E9] cursor-pointer"
+                    style="background-color: var(--accent-sage);">
+              + Add to Pre-Order Tray
+            </button>
+            <a href="https://airmenus.in/cafeplume/order"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-magnetic px-4 py-2.5 rounded-full text-xs font-semibold"
+               style="background-color: #FBE396; color: #1F2421;">
+              AirMenus Direct
+            </a>
+            <a href="https://www.zomato.com/bangalore/cafe-plume-indiranagar-bangalore"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-magnetic px-4 py-2.5 rounded-full text-xs font-semibold border"
+               style="border-color: var(--border-strong);">
+              Zomato
+            </a>
+            <a href="https://www.swiggy.com/city/bangalore/cafe-plume-indiranagar-domlur-rest615418"
+               target="_blank" rel="noopener noreferrer"
+               class="btn-magnetic px-4 py-2.5 rounded-full text-xs font-semibold border"
+               style="border-color: var(--border-strong);">
+              Swiggy
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       DRAWER 2: RESERVE YOUR READING NOOK (SLIDE-OVER DRAWER)
+       ========================================================================== -->
+  <div id="bookingDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md h-full overflow-y-auto p-6 sm:p-8 flex flex-col justify-between border-l shadow-2xl"
+         style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-signboard uppercase tracking-widest" style="color: var(--accent-sage);">Indiranagar Salon</span>
+            <h3 class="font-editorial font-bold text-3xl">Reserve a Reading Nook</h3>
+          </div>
+          <button type="button" onclick="closeBookingDrawer()"
+                  aria-label="Close reservation drawer"
+                  class="btn-magnetic w-9 h-9 rounded-full flex items-center justify-center border cursor-pointer"
+                  style="border-color: var(--border-subtle);">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form id="nookBookingForm" onsubmit="submitNookBooking(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Preferred Corner</label>
+            <select id="bookingRoomSelect" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+                    style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--text-primary);">
+              <option value="Sage Eucalyptus Bookshelf Banquette">Sage Eucalyptus Bookshelf Banquette</option>
+              <option value="Sunlit Wrought-Iron Window Table for Two">Sunlit Wrought-Iron Window Table for Two</option>
+              <option value="Gallery Wall & Blush Archway Table">Gallery Wall &amp; Blush Archway Table</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Guests</label>
+              <select id="bookingGuests" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+                      style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--text-primary);">
+                <option value="1 Solo Reader">1 Solo Reader</option>
+                <option value="2 Guests" selected>2 Guests</option>
+                <option value="3–4 Guests">3–4 Guests</option>
+                <option value="5–6 Guests">5–6 Guests</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Time Slot</label>
+              <select id="bookingTime" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+                      style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--text-primary);">
+                <option value="11:00 AM Brunch">11:00 AM Brunch</option>
+                <option value="1:30 PM Lunch">1:30 PM Lunch</option>
+                <option value="4:30 PM Coffee & Tart">4:30 PM Coffee &amp; Tart</option>
+                <option value="7:00 PM Evening">7:00 PM Evening</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Your Name</label>
+            <input id="bookingName" type="text" required placeholder="e.g. Aarav / Camille"
+                   class="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+                   style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--text-primary);" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider mb-1.5">Held Book or Board-Game Note</label>
+            <input id="bookingNoteInput" type="text" placeholder="Optional: Hold a book or dice set"
+                   class="w-full px-3.5 py-2.5 rounded-xl border text-sm"
+                   style="background-color: var(--bg-primary); border-color: var(--border-strong); color: var(--text-primary);" />
+          </div>
+
+          <label class="flex items-center gap-2.5 text-xs cursor-pointer pt-1">
+            <input id="bookingGameCheck" type="checkbox" class="rounded accent-[#4B8378]" checked />
+            <span>Have a tabletop dice set &amp; French book recommendation waiting on our table</span>
+          </label>
+
+          <button type="submit"
+                  class="btn-magnetic w-full py-3.5 rounded-full text-sm font-semibold text-[#F6F1E9] shadow-lg cursor-pointer"
+                  style="background-color: var(--accent-sage);">
+            Confirm Nook Request
+          </button>
+        </form>
+
+        <div id="bookingConfirmationBox" class="hidden p-4 rounded-2xl border space-y-2"
+             style="background-color: var(--bg-secondary); border-color: var(--accent-sage);">
+          <div class="text-xs font-signboard uppercase tracking-wider" style="color: var(--accent-sage);">
+            ✓ Nook Request Saved
+          </div>
+          <p id="bookingConfirmationText" class="text-sm leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t text-xs opacity-75 flex items-center justify-between"
+           style="border-color: var(--border-subtle);">
+        <span>Need immediate directions?</span>
+        <a href="https://maps.app.goo.gl/W3T4KVC7TpTXgnk3A" target="_blank" rel="noopener noreferrer" class="underline font-semibold">
+          Google Maps Pin →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       DRAWER 3: INTERACTIVE STONEWARE PRE-ORDER TRAY
+       ========================================================================== -->
+  <div id="trayDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-md h-full overflow-y-auto p-6 sm:p-8 flex flex-col justify-between border-l shadow-2xl"
+         style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-signboard uppercase tracking-widest" style="color: var(--accent-sage);">Café Plume Kitchen</span>
+            <h3 class="font-editorial font-bold text-3xl">Your Stoneware Tray</h3>
+          </div>
+          <button type="button" onclick="closeTrayDrawer()"
+                  aria-label="Close tray drawer"
+                  class="btn-magnetic w-9 h-9 rounded-full flex items-center justify-center border cursor-pointer"
+                  style="border-color: var(--border-subtle);">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="trayItemsContainer" class="space-y-3"></div>
+
+        <div id="trayOrderConfirmation" class="hidden p-4 rounded-2xl border space-y-1.5"
+             style="background-color: var(--bg-secondary); border-color: var(--accent-sage);">
+          <div class="text-xs font-signboard uppercase tracking-wider" style="color: var(--accent-sage);">✓ Summary Copied &amp; Ready</div>
+          <p class="text-xs leading-relaxed">Your order summary is copied to clipboard! Paste it when messaging @plume.delicacies or continue on Zomato / Swiggy below.</p>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t space-y-4" style="border-color: var(--border-subtle);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs uppercase tracking-wider opacity-75">Tray Subtotal</span>
+          <span id="traySubtotalText" class="font-editorial font-bold text-2xl">₹0</span>
+        </div>
+
+        <a href="https://airmenus.in/cafeplume/order"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-magnetic block w-full py-3 rounded-full text-xs font-bold text-center shadow-md"
+           style="background-color: #FBE396; color: #1F2421;">
+          Checkout Direct on AirMenus (#OrderDirect) →
+        </a>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="https://www.zomato.com/bangalore/cafe-plume-indiranagar-bangalore"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-magnetic py-2.5 rounded-full text-xs font-semibold text-center text-[#F6F1E9]"
+             style="background-color: var(--accent-sage);">
+            Zomato
+          </a>
+          <a href="https://www.swiggy.com/city/bangalore/cafe-plume-indiranagar-domlur-rest615418"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-magnetic py-2.5 rounded-full text-xs font-semibold text-center border"
+             style="border-color: var(--border-strong);">
+            Swiggy
+          </a>
+        </div>
+
+        <button type="button" onclick="copyTraySummary()"
+                class="btn-magnetic w-full py-2.5 rounded-full text-xs font-semibold border cursor-pointer"
+                style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+          Copy Tray Summary for WhatsApp / Pickup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       NON-INTRUSIVE TOAST NOTIFICATION BAR
+       ========================================================================== -->
+  <div id="plumeToast"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300 opacity-0 translate-y-6 pointer-events-none"
+       style="background-color: #1F2421; color: #FBE396; border: 1px solid rgba(251,227,150,0.3);">
+    Toast message
+  </div>
+
+  <!-- ==========================================================================
+       INTERACTIVE APPLICATION LOGIC & GSAP / ANIME.JS MOTION ENGINE
+       ========================================================================== -->
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // --------------------------------------------------------------------------
+    // 1. COMPLETE AIRMENUS CATALOG BOUND STRICTLY TO PROVIDED REAL PHOTOS
+    // --------------------------------------------------------------------------
+    const DISH_CATALOG = {
+      'chicken-sandwich': {
+        id: 'chicken-sandwich',
+        category: 'savory',
+        diet: 'Non-Veg',
+        span: 'md:col-span-7',
+        aspect: 'aspect-[16/10]',
+        title: 'Chicken Sourdough Sandwich',
+        tag: 'Bestseller · Sourdough',
+        price: 380,
+        img: 'Screenshot 2026-12-16 182357.jpg',
+        fallbackSlot: 1,
+        desc: 'Seeded country sourdough layered with dill cream cheese, roasted herb chicken breast, cucumber, and cherry tomatoes, served with crisp purple cabbage-carrot slaw.',
+        pairing: 'Pairs with Cold Coffee (₹290) and a tabletop game of dice in our Sage Bookshelf corner.'
+      },
+      'chocolate-tart': {
+        id: 'chocolate-tart',
+        category: 'tartes',
+        diet: 'Veg · Eggless',
+        span: 'md:col-span-5',
+        aspect: 'aspect-[4/3.3]',
+        title: 'Chocolate Tart (Eggless)',
+        tag: '3" Tarte · Eggless',
+        price: 240,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Crisp eggless chocolate-almond crust filled with velvety Belgian dark chocolate ganache and hand-chopped dark chocolate shavings on speckled stoneware.',
+        pairing: 'Pairs effortlessly with Café Crème or Craft Hot Chocolate (₹400).'
+      },
+      'egg-sandwich': {
+        id: 'egg-sandwich',
+        category: 'savory',
+        diet: 'Egg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Egg Sandwich on Toasted Bread',
+        tag: 'All-Day Favorite',
+        price: 360,
+        img: 'Screenshot 2026-12-16 182754.jpg',
+        fallbackSlot: 9,
+        desc: 'Golden-toasted milk bread spread with dill cream cheese, creamy scrambled eggs, crisp lettuce, and fresh chives alongside rainbow slaw.',
+        pairing: 'Ideal for a sunlit morning by our wrought-iron grille windows.'
+      },
+      'zucchini-quiche': {
+        id: 'zucchini-quiche',
+        category: 'savory',
+        diet: 'Egg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Zucchini & Cherry Tomato Quiche',
+        tag: '4" Savory Quiche',
+        price: 360,
+        img: 'Screenshot 2026-12-16 182649.jpg',
+        fallbackSlot: 5,
+        desc: 'Buttery shortcrust/atta pastry tartlet baked with roasted zucchini, blistered cherry tomatoes, caramelized onion, and herbed custard.',
+        pairing: 'Served warm with our julienned Plume Salad in Dijon mustard vinaigrette.'
+      },
+      'cafe-creme': {
+        id: 'cafe-creme',
+        category: 'coffee',
+        diet: 'Veg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Café Crème & Butter Sablé Tray',
+        tag: 'Specialty Coffee',
+        price: 230,
+        img: 'Screenshot 2026-12-16 182649.jpg',
+        fallbackSlot: 5,
+        desc: 'Velvety micro-foam espresso in textured ceramic mugs accompanied by brown demerara & white sugar pots and house-baked butter sablés.',
+        pairing: 'A staple companion for afternoon reading under our ribbed glass pendant lamps.'
+      },
+      'baked-veggie-sandwich': {
+        id: 'baked-veggie-sandwich',
+        category: 'savory',
+        diet: 'Veg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Baked Veggie Sourdough Sandwich',
+        tag: 'Veg Sourdough',
+        price: 400,
+        img: 'Screenshot 2026-12-16 182357.jpg',
+        fallbackSlot: 1,
+        desc: 'Artisanal sourdough with dill cream cheese, oven-baked zucchini, onion, capsicum, eggplant, and black olives.',
+        pairing: 'Enjoy with our Soup of the Day (₹340) or Strawberry Matcha (₹390).'
+      },
+      'croque-monsieur': {
+        id: 'croque-monsieur',
+        category: 'savory',
+        diet: 'Non-Veg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Croque Monsieur / Madame',
+        tag: 'French Bistro Classic',
+        price: 440,
+        img: 'Screenshot 2026-12-16 182754.jpg',
+        fallbackSlot: 9,
+        desc: 'Hot griddled French ham & melted cheese sandwich baked with creamy béchamel sauce (upgradeable to Madame with a sunny-side-up egg, ₹460).',
+        pairing: 'Also available as Croque Veg with spinach, mushroom & béchamel (₹390).'
+      },
+      'quiche-lorraine': {
+        id: 'quiche-lorraine',
+        category: 'savory',
+        diet: 'Non-Veg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Quiche Lorraine & Chicken Leeks',
+        tag: '4" Savory Quiche',
+        price: 450,
+        img: 'Screenshot 2026-12-16 182649.jpg',
+        fallbackSlot: 5,
+        desc: 'Classic French Quiche Lorraine with crispy bacon, mushrooms, onion & rich custard—or slow-cooked Chicken & Leeks Quiche (₹420).',
+        pairing: 'Pairs wonderfully with a crisp Plume Salad (₹340).'
+      },
+      'spinach-mushroom-quiche': {
+        id: 'spinach-mushroom-quiche',
+        category: 'savory',
+        diet: 'Egg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Spinach & Mushroom / Broccoli Quiche',
+        tag: '4" Savory Quiche',
+        price: 360,
+        img: 'Screenshot 2026-12-16 182649.jpg',
+        fallbackSlot: 5,
+        desc: 'Hand-crimped savory crust filled with sautéed spinach, mushrooms, caramelized onions, or aged Broccoli & Cheddar custard (₹420).',
+        pairing: 'Great for a light lunch paired with Iced Cold Coffee (₹290).'
+      },
+      'choco-orange-tart': {
+        id: 'choco-orange-tart',
+        category: 'tartes',
+        diet: 'Veg · Eggless',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Choco Orange & Choco Strawberry Tarts',
+        tag: '3" Fruit & Ganache',
+        price: 260,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Eggless chocolate-almond sablé layered with bright house-made orange filling or fresh strawberry purée under silky dark chocolate ganache.',
+        pairing: 'House-made fruit purées with zero artificial essences.'
+      },
+      'lemon-meringue-tart': {
+        id: 'lemon-meringue-tart',
+        category: 'tartes',
+        diet: 'Egg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Lemon Tart & Lemon Meringue',
+        tag: '3" Citrus Tarte',
+        price: 260,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Coconut sablé crust filled with zesty house-made lemon curd/crémeux and finished with lightly torched French meringue.',
+        pairing: 'Bright and refreshing alongside iced Strawberry Matcha (₹390).'
+      },
+      'tiramisu-amandine-tart': {
+        id: 'tiramisu-amandine-tart',
+        category: 'tartes',
+        diet: 'Egg / Veg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Tiramisu Tart & Pear Amandine',
+        tag: '3" Signature Tarte',
+        price: 330,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Choose Tiramisu Tart (espresso ganache, almond cream & mascarpone) or Amandine Tart (chocolate-almond frangipane with poached pear, ₹260).',
+        pairing: 'Best savored slowly with a single espresso shot.'
+      },
+      'lemon-blueberry-slice': {
+        id: 'lemon-blueberry-slice',
+        category: 'cakes',
+        diet: 'Egg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Lemon Blueberry Cake Slice',
+        tag: 'Bestseller · Génoise',
+        price: 290,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Light lemon génoise sponge layered with tangy house-made blueberry compote and silky lemon icing.',
+        pairing: 'Available as a 500g Whole Celebration Cake (₹1,500) in the studio below.'
+      },
+      'black-forest-slice': {
+        id: 'black-forest-slice',
+        category: 'cakes',
+        diet: 'Veg · Eggless',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Black Forest & Choco Coffee Slices',
+        tag: 'Bestseller · Eggless',
+        price: 360,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Eggless chocolate génoise with Indian craft dark chocolate ganache, sour cherry filling & chantilly—or Choco Coffee & Choco Orange slices (₹280).',
+        pairing: 'Crafted with single-origin Indian craft couverture.'
+      },
+      'atta-jaggery-cakes': {
+        id: 'atta-jaggery-cakes',
+        category: 'cakes',
+        diet: 'Egg · Atta & Jaggery',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Atta & Jaggery Marble / Carrot Slices',
+        tag: 'Wholesome Tea Cakes',
+        price: 240,
+        img: 'Screenshot 2026-12-16 182754.jpg',
+        fallbackSlot: 9,
+        desc: 'Wholesome whole-wheat atta & jaggery loaves: Milk-Chocolate Rocher Marble Cake (₹220), Spiced Walnut Carrot Cake (₹240), or Orange Thyme Olive Oil Cake (₹220).',
+        pairing: 'Ideal for guilt-free afternoon tea in Indiranagar.'
+      },
+      'eclair-croissant': {
+        id: 'eclair-croissant',
+        category: 'cakes',
+        diet: 'Egg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Chocolate Éclair & Pain au Chocolat',
+        tag: 'French Viennoiserie',
+        price: 240,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Choux pastry filled with dark chocolate custard cream (₹190) or flaky laminated Choco Croissant Roll / Pain au Chocolat (₹270).',
+        pairing: 'Fresh out of our Indiranagar deck oven every morning.'
+      },
+      'molten-cookies-macarons': {
+        id: 'molten-cookies-macarons',
+        category: 'cakes',
+        diet: 'Egg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Molten Dark Choco Cookie & Cookie Shots',
+        tag: 'Cookies & Macarons',
+        price: 190,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Soft-baked dark chocolate cookie with molten ganache center (₹160), Pistachio Cookie Shot (₹230), or Box of 6 French Macarons (₹470).',
+        pairing: 'Ask at the counter for warm molten cookie service.'
+      },
+      'cheesecakes': {
+        id: 'cheesecakes',
+        category: 'cakes',
+        diet: 'Egg',
+        span: 'md:col-span-4',
+        aspect: 'aspect-[4/3]',
+        title: 'Passionfruit & Berry Cheesecakes',
+        tag: 'House Granola Base',
+        price: 340,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8,
+        desc: 'Creamy French-style Passionfruit Cheesecake (₹310) or Blueberry/Strawberry Cheesecake on our toasted house granola crust (₹360).',
+        pairing: 'Balanced tang and crunch in every forkful.'
+      },
+      'strawberry-matcha-hot-choco': {
+        id: 'strawberry-matcha-hot-choco',
+        category: 'coffee',
+        diet: 'Veg',
+        span: 'md:col-span-6',
+        aspect: 'aspect-[16/9]',
+        title: 'Strawberry Matcha & Craft Hot Chocolate',
+        tag: 'Signature Drinks',
+        price: 390,
+        img: 'Screenshot 2026-12-16 182649.jpg',
+        fallbackSlot: 5,
+        desc: 'Layered house-made strawberry purée with ceremonial matcha & chilled milk (₹390), or rich Indian Craft Hot Chocolate (₹400) & Iced Cold Coffee (₹290).',
+        pairing: 'Our most photographed drinks on @plume.delicacies.'
+      },
+      'pantry-jams-granola': {
+        id: 'pantry-jams-granola',
+        category: 'coffee',
+        diet: 'Veg · Take Home',
+        span: 'md:col-span-6',
+        aspect: 'aspect-[16/9]',
+        title: 'House Granola (250g) & Fruit Jams (200ml)',
+        tag: 'Plume Pantry Jars',
+        price: 350,
+        img: 'Screenshot 2026-12-16 182357.jpg',
+        fallbackSlot: 1,
+        desc: 'Take Café Plume home: small-batch Guava, Mango, or Pomelo Ginger Jams (₹350) and dark-chocolate apricot-seed House Granola (₹410).',
+        pairing: 'Wonderful gifts from Indiranagar.'
+      }
+    };
+
+    function renderMenuCubbies() {
+      const grid = document.getElementById('menuCubbyGrid');
+      if (!grid) return;
+      grid.innerHTML = Object.values(DISH_CATALOG).map(dish => `
+        <article data-category="${dish.category}"
+                 class="menu-cubby book-cubby ${dish.span} p-4 sm:p-5 flex flex-col justify-between group">
+          <div>
+            <div onclick="openDishModal('${dish.id}')" class="relative rounded-xl overflow-hidden ${dish.aspect} mb-4 cursor-pointer">
+              <img src="${dish.img}"
+                   alt="${dish.title}"
+                   onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(${dish.fallbackSlot}));"
+                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md"
+                    style="background: rgba(31,36,33,0.84); color: #FBE396;">
+                ${dish.tag}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold backdrop-blur-md"
+                    style="background: rgba(246,241,233,0.92); color: #1F2421;">
+                ${dish.diet}
+              </span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 onclick="openDishModal('${dish.id}')" class="font-editorial font-bold text-2xl cursor-pointer hover:underline">${dish.title}</h3>
+                <p class="text-xs sm:text-sm opacity-80 mt-1">${dish.desc}</p>
+              </div>
+              <span class="font-signboard text-xs sm:text-sm px-2.5 py-1 rounded-lg border shrink-0 font-semibold"
+                    style="border-color: var(--border-strong);">₹${dish.price}</span>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t flex items-center justify-between gap-2 text-xs font-medium"
+               style="border-color: var(--border-subtle);">
+            <button type="button" onclick="openDishModal('${dish.id}')" class="opacity-85 hover:opacity-100 underline cursor-pointer">
+              Tasting &amp; pairing
+            </button>
+            <button type="button" onclick="addToTray('${dish.id}', this)"
+                    class="btn-magnetic inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#F6F1E9] cursor-pointer"
+                    style="background-color: var(--accent-sage);">
+              <span>+ Add to Tray</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --------------------------------------------------------------------------
+    // 2. THREE INTERACTIVE ROOMS DATA (REAL PHOTOS + HOTSPOT PINS)
+    // --------------------------------------------------------------------------
+    const ROOM_DATA = {
+      'sage-nook': {
+        badge: 'Room 01 / 03',
+        title: 'The Sage Eucalyptus Bookshelf',
+        desc: 'Anchored by deep sage-teal built-in shelving packed with French & English paperbacks, illustrated cat editions, and embroidered cushions along the banquette.',
+        img: 'Screenshot 2026-12-16 182403.jpg',
+        fallbackSlot: 2,
+        hotspots: [
+          {
+            x: '36%',
+            y: '38%',
+            label: 'PIN 01 · CURATED FRENCH & ENGLISH SHELVES',
+            detail: 'Browse Le Routard guides, illustrated cat editions, and art monographs—complimentary to read at your table.'
+          },
+          {
+            x: '68%',
+            y: '76%',
+            label: 'PIN 02 · EMBROIDERED BANQUETTE CUSHIONS',
+            detail: 'Plush linen and block-printed cushions along our signature #4B8378 sage wainscoting.'
+          },
+          {
+            x: '83%',
+            y: '46%',
+            label: 'PIN 03 · POTTED GREENERY & FAIRY LIGHTS',
+            detail: 'Sun-dappled indoor foliage and warm string lights framing the afternoon reading corner.'
+          }
+        ]
+      },
+      'gallery-arch': {
+        badge: 'Room 02 / 03',
+        title: 'Gallery Wall & Blush Archway',
+        desc: 'Framed museum exhibition posters—Hans Hartung MAM, Georges Braque Grand Palais, and Carte Blanche Ru Xiao Fan—beside our blush-pink portal.',
+        img: 'Screenshot 2026-12-16 182635.jpg',
+        fallbackSlot: 4,
+        hotspots: [
+          {
+            x: '22%',
+            y: '32%',
+            label: 'PIN 01 · PARISIAN MUSEUM POSTER WALL',
+            detail: 'Original-style gallery prints celebrating Braque, Hans Hartung, and contemporary ink sketches.'
+          },
+          {
+            x: '53%',
+            y: '48%',
+            label: 'PIN 02 · BLUSH-TRIMMED ARCHWAY PORTAL',
+            detail: 'Connects our quiet front reading salon to the sunlit inner dining room.'
+          },
+          {
+            x: '88%',
+            y: '36%',
+            label: 'PIN 03 · BLUSH CUBE BOOKSHELVING',
+            detail: 'Floor-to-ceiling blush cubbies stocked with Ottolenghi cookbooks, trailing pothos, and tabletop games.'
+          }
+        ]
+      },
+      'window-salon': {
+        badge: 'Room 03 / 03',
+        title: 'Sunlit Wrought-Iron Window Salon',
+        desc: 'Vintage Bengaluru wrought-iron window grilles, ribbed glass amber pendant lamps, and speckled terrazzo floors bathed in soft afternoon light.',
+        img: 'Screenshot 2026-12-16 182729.jpg',
+        fallbackSlot: 7,
+        hotspots: [
+          {
+            x: '48%',
+            y: '38%',
+            label: 'PIN 01 · VINTAGE WROUGHT-IRON GRILLE WINDOWS',
+            detail: 'Classic Indiranagar architectural charm letting in cool garden breezes and soft daylight.'
+          },
+          {
+            x: '70%',
+            y: '20%',
+            label: 'PIN 02 · RIBBED GLASS PENDANT LAMPS',
+            detail: 'Warm amber-glowing fluted glass pendants casting an intimate Parisian bistro glow.'
+          },
+          {
+            x: '14%',
+            y: '44%',
+            label: 'PIN 03 · ILLUSTRATED STORYBOOK LEDGES',
+            detail: 'Face-out picture books and French editions including Zou within arm’s reach of the window bench.'
+          }
+        ]
+      }
+    };
+
+    // --------------------------------------------------------------------------
+    // 3. MOOD -> PAIRING DATA
+    // --------------------------------------------------------------------------
+    const MOOD_PAIRINGS = {
+      'rainy': {
+        dishId: 'chocolate-tart',
+        title: 'Eggless Dark Chocolate Tart + Craft Hot Chocolate',
+        book: '📖 Shelf Pick: French Illustrated Essays & Georges Braque Monograph',
+        reason: 'Velvety Belgian dark chocolate ganache paired with Indian craft hot chocolate while rain taps against our wrought-iron window grilles.',
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8
+      },
+      'brunch': {
+        dishId: 'zucchini-quiche',
+        title: 'Zucchini & Cherry Tomato Quiche + Egg Sourdough Melt',
+        book: '📖 Shelf Pick: Le Routard Paris & Ottolenghi Culinary Essays',
+        reason: 'Warm herbed 4" vegetable quiche and butter-toasted sandwich plated with rainbow slaw for a leisurely Indiranagar brunch.',
+        img: 'Screenshot 2026-12-16 182649.jpg',
+        fallbackSlot: 5
+      },
+      'boardgame': {
+        dishId: 'chicken-sandwich',
+        title: 'Chicken Sourdough Sandwich + Box of 6 French Macarons',
+        book: '🎲 Table Pick: Classic Dice, Wooden Pawns & Ludo Box',
+        reason: 'Hearty seeded sourdough sandwiches and Raspberry, Lemon-Mint & Choco-Caramel macarons to share over dice rolls.',
+        img: 'Screenshot 2026-12-16 182357.jpg',
+        fallbackSlot: 1
+      }
+    };
+
+    let currentRoomKey = 'sage-nook';
+    let currentPairingDishId = 'chocolate-tart';
+
+    // --------------------------------------------------------------------------
+    // 4. PRE-ORDER STONEWARE TRAY STATE & CUSTOM BAKE CONFIGURATOR
+    // --------------------------------------------------------------------------
+    const trayState = [];
+
+    const CUSTOM_BAKES = {
+      'choco-orange-cake': {
+        id: 'custom-choco-orange',
+        title: 'Whole 500g Choco Orange Celebration Cake',
+        price: 1500,
+        img: 'Screenshot 2026-12-16 182742.jpg',
+        fallbackSlot: 8
+      },
+      'lemon-blueberry-cake': {
+        id: 'custom-lemon-blueberry',
+        title: 'Whole 500g Lemon Blueberry Génoise Cake',
+        price: 1500,
+        img: 'Screenshot 2026-12-16 182649.jpg',
+        fallbackSlot: 5
+      },
+      'macaron-box': {
+        id: 'custom-macaron-box',
+        title: 'Gift Box of 6 Assorted French Macarons',
+        price: 470,
+        img: 'Screenshot 2026-12-16 182357.jpg',
+        fallbackSlot: 1
+      }
+    };
+    let selectedCustomBakeKey = 'choco-orange-cake';
+
+    function pulseTrayBadge() {
+      const badge = document.getElementById('trayCountBadge');
+      if (!badge) return;
+      const totalCount = trayState.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalCount;
+      badge.classList.remove('animate-badge-pop');
+      void badge.offsetWidth;
+      badge.classList.add('animate-badge-pop');
+    }
+
+    function flashButtonFeedback(btn, tempLabel) {
+      if (!btn) return;
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = `<span>✓ ${tempLabel}</span>`;
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+      }, 1200);
+    }
+
+    function addToTray(dishId, triggerBtn) {
+      const dish = DISH_CATALOG[dishId];
+      if (!dish) return;
+      const existing = trayState.find(item => item.id === dish.id && item.meta === 'Standard Café Portion');
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        trayState.push({
+          id: dish.id,
+          title: dish.title,
+          price: dish.price,
+          qty: 1,
+          meta: 'Standard Café Portion',
+          img: dish.img,
+          fallbackSlot: dish.fallbackSlot
+        });
+      }
+      pulseTrayBadge();
+      renderTray();
+      flashButtonFeedback(triggerBtn, 'Added!');
+      showToast(`Added ${dish.title} to your Stoneware Tray`);
+    }
+
+    function selectCustomBake(key, clickedBtn) {
+      const bake = CUSTOM_BAKES[key];
+      if (!bake) return;
+      selectedCustomBakeKey = key;
+
+      document.querySelectorAll('.custom-bake-btn').forEach(btn => {
+        btn.style.backgroundColor = 'var(--bg-primary)';
+        btn.style.color = 'var(--text-primary)';
+        btn.style.borderColor = 'var(--border-subtle)';
+      });
+      if (clickedBtn) {
+        clickedBtn.style.backgroundColor = 'var(--accent-sage)';
+        clickedBtn.style.color = '#F6F1E9';
+        clickedBtn.style.borderColor = 'var(--accent-sage)';
+      }
+
+      const previewImg = document.getElementById('customTartImg');
+      if (previewImg) {
+        previewImg.classList.remove('animate-media-swap');
+        void previewImg.offsetWidth;
+        previewImg.src = bake.img;
+        previewImg.classList.add('animate-media-swap');
+        previewImg.onerror = function () {
+          this.onerror = null;
+          this.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(getPhotoFallbackSVG(bake.fallbackSlot));
+        };
+      }
+      const priceEl = document.getElementById('customBakePrice');
+      if (priceEl) {
+        priceEl.textContent = `₹${bake.price.toLocaleString('en-IN')}`;
+        priceEl.classList.remove('animate-badge-pop');
+        void priceEl.offsetWidth;
+        priceEl.classList.add('animate-badge-pop');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('plumeToast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-6');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(window.__plumeToastTimer);
+      window.__plumeToastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-6');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3000);
+    }
+
+    function renderTray() {
+      const container = document.getElementById('trayItemsContainer');
+      const subtotalEl = document.getElementById('traySubtotalText');
+      if (!container || !subtotalEl) return;
+
+      if (trayState.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl border text-center space-y-2" style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+            <p class="font-editorial text-xl font-bold">Your stoneware tray is empty</p>
+            <p class="text-xs opacity-75">Explore our Cube-Shelf Menu or Whole Tart Studio to add delicacies.</p>
+          </div>
+        `;
+        subtotalEl.textContent = '₹0';
+        return;
+      }
+
+      container.innerHTML = trayState.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl border flex items-center gap-3" style="background-color: var(--bg-secondary); border-color: var(--border-subtle);">
+          <img src="${item.img}" alt="${item.title}"
+               onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent(getPhotoFallbackSVG(${item.fallbackSlot || 1}));"
+               class="w-14 h-14 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-editorial font-bold text-base truncate">${item.title}</h4>
+            <p class="text-[11px] opacity-75 truncate">${item.meta}</p>
+            <p class="text-xs font-semibold mt-0.5" style="color: var(--accent-sage);">₹${(item.price * item.qty).toLocaleString('en-IN')}</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="updateTrayQty(${idx}, -1)"
+                    class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold cursor-pointer"
+                    style="border-color: var(--border-strong);">−</button>
+            <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+            <button type="button" onclick="updateTrayQty(${idx}, 1)"
+                    class="w-7 h-7 rounded-full border flex items-center justify-center text-xs font-bold cursor-pointer"
+                    style="border-color: var(--border-strong);">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = trayState.reduce((sum, item) => sum + item.price * item.qty, 0);
+      subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+    }
+
+    function updateTrayQty(index, delta) {
+      if (!trayState[index]) return;
+      trayState[index].qty += delta;
+      if (trayState[index].qty <= 0) {
+        trayState.splice(index, 1);
+      }
+      pulseTrayBadge();
+      renderTray();
+    }
+
+    function addCustomBakeToTray(triggerBtn) {
+      const bake = CUSTOM_BAKES[selectedCustomBakeKey];
+      if (!bake) return;
+      const note = (document.getElementById('customBakeNote')?.value || '').trim();
+      const slot = document.getElementById('customBakeSlot')?.value || 'Today · 5:00 PM Evening Tea';
+      const meta = note ? `${slot} · Note: "${note}"` : slot;
+
+      trayState.push({
+        id: bake.id,
+        title: bake.title,
+        price: bake.price,
+        qty: 1,
+        meta,
+        img: bake.img,
+        fallbackSlot: bake.fallbackSlot
+      });
+      pulseTrayBadge();
+      renderTray();
+      flashButtonFeedback(triggerBtn, 'Added to Tray!');
+      showToast(`Added ${bake.title} to your Stoneware Tray`);
+    }
+
+    function openTrayDrawer() {
+      renderTray();
+      const drawer = document.getElementById('trayDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeTrayDrawer() {
+      const drawer = document.getElementById('trayDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function copyTraySummary() {
+      if (trayState.length === 0) {
+        showToast('Add a delicacy to your tray first!');
+        return;
+      }
+      const lines = trayState.map(i => `• ${i.qty}x ${i.title} (₹${i.price * i.qty}) [${i.meta}]`);
+      const subtotal = trayState.reduce((s, i) => s + i.price * i.qty, 0);
+      const summary = `Café Plume Indiranagar Pre-Order:\n${lines.join('\n')}\nTotal: ₹${subtotal}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summary;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      document.getElementById('trayOrderConfirmation').classList.remove('hidden');
+      showToast('Tray order summary copied!');
+    }
+
+    function moveSlidingPill(trackId, pillId, activeBtn) {
+      const track = document.getElementById(trackId);
+      const pill = document.getElementById(pillId);
+      if (!track || !pill || !activeBtn) return;
+      pill.style.width = `${activeBtn.offsetWidth}px`;
+      pill.style.height = `${activeBtn.offsetHeight}px`;
+      pill.style.transform = `translate(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px)`;
+    }
+
+    function filterMenu(category, clickedBtn) {
+      document.querySelectorAll('.menu-filter-btn').forEach(btn => {
+        btn.style.color = 'var(--text-primary)';
+      });
+      if (clickedBtn) {
+        clickedBtn.style.color = '#F6F1E9';
+        moveSlidingPill('menuFilterTrack', 'menuTabPill', clickedBtn);
+      }
+
+      document.querySelectorAll('.menu-cubby').forEach(card => {
+        const matches = category === 'all' || card.dataset.category === category;
+        card.style.display = matches ? 'flex' : 'none';
+      });
+    }
+
+    function openDishModal(dishId) {
+      const dish = DISH_CATALOG[dishId];
+      if (!dish) return;
+      const modal = document.getElementById('dishModal');
+      const imgEl = document.getElementById('modalDishImg');
+      imgEl.src = dish.img;
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(getPhotoFallbackSVG(dish.fallbackSlot));
+      };
+      document.getElementById('modalDishTag').textContent = dish.tag;
+      document.getElementById('modalDishPrice').textContent = `₹${dish.price}`;
+      document.getElementById('modalDishTitle').textContent = dish.title;
+      document.getElementById('modalDishDesc').textContent = dish.desc;
+      document.getElementById('modalDishPairing').textContent = dish.pairing;
+
+      const addBtn = document.getElementById('modalAddTrayBtn');
+      addBtn.onclick = function () {
+        addToTray(dish.id, addBtn);
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDishModal() {
+      const modal = document.getElementById('dishModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchRoom(roomKey, clickedBtn) {
+      const room = ROOM_DATA[roomKey];
+      if (!room) return;
+      currentRoomKey = roomKey;
+
+      document.querySelectorAll('.room-tab-btn').forEach(btn => {
+        btn.style.color = 'var(--text-primary)';
+      });
+      if (clickedBtn) {
+        clickedBtn.style.color = '#F6F1E9';
+        moveSlidingPill('roomTabTrack', 'roomTabPill', clickedBtn);
+      }
+
+      const stageImg = document.getElementById('roomStageImg');
+      stageImg.classList.remove('animate-media-swap');
+      void stageImg.offsetWidth;
+      stageImg.src = room.img;
+      stageImg.classList.add('animate-media-swap');
+      stageImg.onerror = function () {
+        this.onerror = null;
+        this.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(getPhotoFallbackSVG(room.fallbackSlot));
+      };
+
+      document.getElementById('roomBadge').textContent = room.badge;
+      document.getElementById('roomTitle').textContent = room.title;
+      document.getElementById('roomDesc').textContent = room.desc;
+
+      if (room.hotspots && room.hotspots[0]) {
+        document.getElementById('hotspotLabel').textContent = room.hotspots[0].label;
+        document.getElementById('hotspotDetail').textContent = room.hotspots[0].detail;
+      }
+
+      const layer = document.getElementById('roomHotspotsLayer');
+      layer.innerHTML = '';
+      room.hotspots.forEach((pin, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.left = pin.x;
+        btn.style.top = pin.y;
+        btn.style.animationDelay = `${idx * 120}ms`;
+        btn.setAttribute('aria-label', pin.label);
+        btn.className = 'hotspot-pulse absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shadow-lg cursor-pointer transition-transform hover:scale-125';
+        btn.style.backgroundColor = '#FBE396';
+        btn.style.color = '#1F2421';
+        btn.style.border = '2px solid #1F2421';
+        btn.textContent = idx + 1;
+
+        btn.addEventListener('click', () => {
+          document.getElementById('hotspotLabel').textContent = pin.label;
+          document.getElementById('hotspotDetail').textContent = pin.detail;
+        });
+
+        layer.appendChild(btn);
+      });
+    }
+
+    function filterShelf(shelfType, clickedBtn) {
+      document.querySelectorAll('.shelf-filter-btn').forEach(btn => {
+        btn.style.color = 'var(--text-primary)';
+      });
+      if (clickedBtn) {
+        clickedBtn.style.color = '#F6F1E9';
+        moveSlidingPill('shelfTabTrack', 'shelfTabPill', clickedBtn);
+      }
+
+      document.querySelectorAll('.shelf-item').forEach(card => {
+        const matches = shelfType === 'all' || card.dataset.shelf === shelfType;
+        card.style.display = matches ? 'flex' : 'none';
+      });
+    }
+
+    function holdShelfItem(itemTitle, triggerBtn) {
+      const noteInput = document.getElementById('bookingNoteInput');
+      if (noteInput) {
+        noteInput.value = `Please hold: ${itemTitle}`;
+      }
+      flashButtonFeedback(triggerBtn, 'Held for Nook');
+      openBookingDrawer();
+      showToast(`"${itemTitle}" added to your Nook reservation note`);
+    }
+
+    function selectMood(moodKey, clickedBtn) {
+      const pairing = MOOD_PAIRINGS[moodKey];
+      if (!pairing) return;
+      currentPairingDishId = pairing.dishId;
+
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.style.backgroundColor = 'var(--bg-elevated)';
+        btn.style.color = 'var(--text-primary)';
+        btn.style.borderColor = 'var(--border-subtle)';
+      });
+      if (clickedBtn) {
+        clickedBtn.style.backgroundColor = 'var(--accent-sage)';
+        clickedBtn.style.color = '#F6F1E9';
+        clickedBtn.style.borderColor = 'var(--accent-sage)';
+      }
+
+      const pImg = document.getElementById('pairingDishImg');
+      pImg.classList.remove('animate-media-swap');
+      void pImg.offsetWidth;
+      pImg.src = pairing.img;
+      pImg.classList.add('animate-media-swap');
+      pImg.onerror = function () {
+        this.onerror = null;
+        this.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(getPhotoFallbackSVG(pairing.fallbackSlot));
+      };
+      const pairingCard = document.getElementById('pairingResultCard');
+      if (pairingCard) {
+        pairingCard.classList.remove('animate-room-reveal');
+        void pairingCard.offsetWidth;
+        pairingCard.classList.add('animate-room-reveal');
+      }
+      document.getElementById('pairingTitle').textContent = pairing.title;
+      document.getElementById('pairingBook').textContent = pairing.book;
+      document.getElementById('pairingReason').textContent = pairing.reason;
+    }
+
+    function addPairingToTray(triggerBtn) {
+      addToTray(currentPairingDishId, triggerBtn);
+    }
+
+    function openBookingDrawer() {
+      const drawer = document.getElementById('bookingDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function openBookingDrawerWithRoom() {
+      const roomMap = {
+        'sage-nook': 'Sage Eucalyptus Bookshelf Banquette',
+        'gallery-arch': 'Gallery Wall & Blush Archway Table',
+        'window-salon': 'Sunlit Wrought-Iron Window Table for Two'
+      };
+      const select = document.getElementById('bookingRoomSelect');
+      if (select && roomMap[currentRoomKey]) {
+        select.value = roomMap[currentRoomKey];
+      }
+      openBookingDrawer();
+    }
+
+    function closeBookingDrawer() {
+      const drawer = document.getElementById('bookingDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function submitNookBooking(e) {
+      e.preventDefault();
+      const room = document.getElementById('bookingRoomSelect').value;
+      const guests = document.getElementById('bookingGuests').value;
+      const time = document.getElementById('bookingTime').value;
+      const name = document.getElementById('bookingName').value.trim();
+      const note = document.getElementById('bookingNoteInput').value.trim();
+
+      const box = document.getElementById('bookingConfirmationBox');
+      const text = document.getElementById('bookingConfirmationText');
+      text.textContent = `Merci, ${name}! We have noted your request for ${guests} in the ${room} at ${time}${note ? ` (${note})` : ''}. Call/WhatsApp +91 95919 42490 for instant confirmation.`;
+      box.classList.remove('hidden');
+      showToast(`Nook request saved for ${name}!`);
+    }
+
+    function copyMapsLink() {
+      const textToCopy = 'Café Plume — 5, 1st Main Rd, Stage 2, Domlur, Indiranagar, Bengaluru 560071 | https://maps.app.goo.gl/W3T4KVC7TpTXgnk3A';
+      const ta = document.createElement('textarea');
+      ta.value = textToCopy;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const label = document.getElementById('copyLinkText');
+      if (label) {
+        label.textContent = '✓ Address Copied!';
+        setTimeout(() => {
+          label.textContent = 'Copy Address & Pin';
+        }, 2000);
+      }
+      showToast('Indiranagar address & Google Maps link copied!');
+    }
+
+    function triggerSignboardPurr() {
+      showToast('Purr~ Welcome to Café Plume (ಕೆಫೆ ಪ್ಲುಮ್), Indiranagar!');
+      if (window.anime) {
+        anime({
+          targets: '#plumeSignSvg',
+          rotate: [-6, 6, -3, 3, 0],
+          duration: 750,
+          easing: 'easeInOutSine'
+        });
+      }
+    }
+
+    // --------------------------------------------------------------------------
+    // 8. UNIVERSAL CLICK RIPPLES, FLOATING CAFÉ SPARKS, MAGNETIC PULL & SCROLLSPY
+    // --------------------------------------------------------------------------
+    function spawnPlumeClickEffects(e) {
+      const targetBtn = e.target.closest('button, a.btn-magnetic');
+      if (!targetBtn) return;
+
+      const rect = targetBtn.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className = 'plume-click-ripple';
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+      targetBtn.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+
+      const glyphs = ['✦', '☕', '✿', '📖', '✦'];
+      const colors = ['#D99B52', '#4B8378', '#D8A7A2', '#FBE396'];
+      for (let i = 0; i < 5; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'plume-click-spark';
+        spark.textContent = glyphs[i % glyphs.length];
+        spark.style.color = colors[i % colors.length];
+        spark.style.left = `${e.clientX}px`;
+        spark.style.top = `${e.clientY}px`;
+        const angle = (Math.PI * 2 * i) / 5 + (Math.random() * 0.4 - 0.2);
+        const dist = 26 + Math.random() * 22;
+        spark.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+        spark.style.setProperty('--dy', `${(Math.sin(angle) * dist - 14).toFixed(1)}px`);
+        spark.style.setProperty('--rot', `${Math.round(Math.random() * 140 - 70)}deg`);
+        document.body.appendChild(spark);
+        spark.addEventListener('animationend', () => spark.remove());
+      }
+    }
+
+    function initMagneticButtons() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.btn-magnetic').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          btn.style.setProperty('--mx', `${x}px`);
+          btn.style.setProperty('--my', `${y}px`);
+          const pullX = ((x / rect.width) - 0.5) * 6;
+          const pullY = ((y / rect.height) - 0.5) * 6;
+          btn.style.transform = `translate(${pullX.toFixed(1)}px, ${(pullY - 2).toFixed(1)}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    function initThemeToggle() {
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        const nextTheme = isDark ? 'light' : 'dark';
+        html.setAttribute('data-theme', nextTheme);
+
+        if (label) {
+          label.textContent = nextTheme === 'dark' ? 'Daylight Bistro' : 'Midnight Room';
+        }
+        if (icon) {
+          icon.setAttribute('data-lucide', nextTheme === 'dark' ? 'sun' : 'moon');
+          if (window.lucide) lucide.createIcons();
+        }
+        showToast(nextTheme === 'dark' ? 'Switched to Midnight Reading Room' : 'Switched to Daylight Sunlit Bistro');
+      });
+    }
+
+    const SPY_SECTIONS = ['cube-menu', 'whole-tarts', 'interior-walkthrough', 'library-shelf', 'find-us'];
+
+    function updateNavbarScrollSpy() {
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      const header = document.getElementById('mainHeader');
+      if (header) {
+        header.classList.toggle('header-scrolled', scrollY > 36);
+      }
+
+      let activeId = null;
+      const triggerLine = scrollY + 220;
+      for (const id of SPY_SECTIONS) {
+        const sec = document.getElementById(id);
+        if (sec && sec.offsetTop <= triggerLine) {
+          activeId = id;
+        }
+      }
+
+      const spyPill = document.getElementById('navScrollSpyPill');
+      const desktopLinks = document.querySelectorAll('.nav-spy-link');
+      let matchedDesktopLink = null;
+
+      desktopLinks.forEach(link => {
+        const isMatch = link.getAttribute('data-section') === activeId;
+        link.classList.toggle('is-active', isMatch);
+        if (isMatch) matchedDesktopLink = link;
+      });
+
+      if (spyPill) {
+        if (matchedDesktopLink && matchedDesktopLink.offsetWidth > 0) {
+          spyPill.style.opacity = '1';
+          spyPill.style.width = `${matchedDesktopLink.offsetWidth}px`;
+          spyPill.style.height = `${matchedDesktopLink.offsetHeight}px`;
+          spyPill.style.transform = `translate(${matchedDesktopLink.offsetLeft}px, ${matchedDesktopLink.offsetTop}px)`;
+        } else {
+          spyPill.style.opacity = '0';
+        }
+      }
+
+      document.querySelectorAll('.mobile-dock-link').forEach(link => {
+        link.classList.toggle('is-active', link.getAttribute('data-section') === activeId);
+      });
+    }
+
+    function initAllSlidingPills() {
+      moveSlidingPill('menuFilterTrack', 'menuTabPill', document.querySelector('.menu-filter-btn'));
+      moveSlidingPill('roomTabTrack', 'roomTabPill', document.querySelector('.room-tab-btn'));
+      moveSlidingPill('shelfTabTrack', 'shelfTabPill', document.querySelector('.shelf-filter-btn'));
+      updateNavbarScrollSpy();
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(initAllSlidingPills);
+    }
+
+    function initTiltFrames() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.tilt-frame').forEach(frame => {
+        frame.addEventListener('mousemove', (e) => {
+          const rect = frame.getBoundingClientRect();
+          const normX = (e.clientX - rect.left) / rect.width - 0.5;
+          const normY = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotY = (normX * 7).toFixed(2);
+          const rotX = (-normY * 7).toFixed(2);
+          frame.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+        });
+        frame.addEventListener('mouseleave', () => {
+          frame.style.transform = '';
+        });
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      const bar = document.getElementById('bookmarkProgressFill');
+      if (bar) bar.style.width = `${pct}%`;
+
+      updateNavbarScrollSpy();
+
+      document.querySelectorAll('[data-parallax]').forEach(el => {
+        const speed = parseFloat(el.dataset.parallax || '0');
+        if (scrollTop < 900) {
+          el.style.transform = `translateY(${(scrollTop * speed).toFixed(1)}px)`;
+        }
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', initAllSlidingPills);
+
+    // --------------------------------------------------------------------------
+    // 9. INITIALIZE ON LOAD (ANIME.JS + GSAP SCROLLTRIGGER)
+    // --------------------------------------------------------------------------
+    window.addEventListener('load', () => {
+      renderMenuCubbies();
+      switchRoom('sage-nook', document.querySelector('.room-tab-btn'));
+      renderTray();
+      initThemeToggle();
+      initAllSlidingPills();
+      initMagneticButtons();
+      initTiltFrames();
+      document.addEventListener('click', spawnPlumeClickEffects);
+
+      if (window.anime) {
+        anime({
+          targets: '#coffeeSteamPath',
+          translateY: [-2, -7],
+          opacity: [0.35, 0.95, 0.35],
+          duration: 2400,
+          direction: 'alternate',
+          loop: true,
+          easing: 'easeInOutSine'
+        });
+
+        anime({
+          targets: '#catTailPath',
+          rotate: [-2.5, 2.5],
+          duration: 2800,
+          direction: 'alternate',
+          loop: true,
+          easing: 'easeInOutSine'
+        });
+      }
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from('.nav-entrance', {
+          y: -18,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out'
+        });
+
+        gsap.from('#mobileFloatingDock', {
+          y: 36,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.35,
+          ease: 'power3.out'
+        });
+
+        gsap.from('.hero-stagger', {
+          y: 28,
+          opacity: 0,
+          duration: 0.95,
+          stagger: 0.14,
+          ease: 'power3.out'
+        });
+
+        gsap.from('.menu-cubby', {
+          scrollTrigger: {
+            trigger: '#cube-menu',
+            start: 'top 80%'
+          },
+          y: 34,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.1,
+          ease: 'power3.out'
+        });
+
+        gsap.from('.whole-tart-reveal', {
+          scrollTrigger: {
+            trigger: '#whole-tarts',
+            start: 'top 82%'
+          },
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out'
+        });
+
+        gsap.from('.room-walkthrough-reveal', {
+          scrollTrigger: {
+            trigger: '#interior-walkthrough',
+            start: 'top 82%'
+          },
+          y: 32,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out'
+        });
+
+        gsap.from('.shelf-item', {
+          scrollTrigger: {
+            trigger: '#library-shelf',
+            start: 'top 82%'
+          },
+          y: 26,
+          opacity: 0,
+          duration: 0.68,
+          stagger: 0.09,
+          ease: 'power2.out'
+        });
+
+        gsap.from('.archway-reveal', {
+          scrollTrigger: {
+            trigger: '#pairing-section',
+            start: 'top 82%'
+          },
+          scale: 0.94,
+          y: 30,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out'
+        });
+
+        gsap.from('.journal-card', {
+          scrollTrigger: {
+            trigger: '.journal-grid',
+            start: 'top 84%'
+          },
+          y: 28,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out'
+        });
+
+        gsap.from('.platform-card', {
+          scrollTrigger: {
+            trigger: '.platform-cards-grid',
+            start: 'top 85%'
+          },
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.09,
+          ease: 'power2.out'
+        });
+
+        gsap.utils.toArray('section h2').forEach(heading => {
+          gsap.from(heading, {
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 88%'
+            },
+            y: 22,
+            opacity: 0,
+            duration: 0.75,
+            ease: 'power3.out'
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
