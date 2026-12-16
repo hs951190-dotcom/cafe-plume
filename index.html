@@ -704,6 +704,61 @@
     @media (hover: none), (pointer: coarse) {
       .plume-click-spark { display: none !important; }
     }
+
+    /* FIND-US / INDIRANAGAR SECTION REPAIR — stable visibility and balanced grids */
+    #find-us {
+      scroll-margin-top: 5.5rem;
+    }
+    #find-us .platform-cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    #find-us .platform-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 10rem;
+      height: 100%;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+      overflow-wrap: anywhere;
+    }
+    #find-us .platform-card > div:first-child {
+      min-width: 0;
+      gap: 0.5rem;
+    }
+    #find-us .platform-card p {
+      overflow-wrap: anywhere;
+    }
+    #find-us .platform-card p.font-editorial {
+      font-size: clamp(1.2rem, 1.45vw, 1.5rem);
+      line-height: 1.12;
+    }
+    #find-us .platform-cards-grid + div {
+      width: 100%;
+      min-width: 0;
+    }
+    @media (max-width: 1023px) {
+      #find-us .platform-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 639px) {
+      #find-us .platform-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+      #find-us .platform-card {
+        min-height: 0;
+        height: auto;
+        padding: 1rem;
+      }
+      #find-us .platform-card p.font-editorial {
+        font-size: 1.45rem;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3158,17 +3213,8 @@
           ease: 'power3.out'
         });
 
-        gsap.from('.platform-card', {
-          scrollTrigger: {
-            trigger: '.platform-cards-grid',
-            start: 'top 85%'
-          },
-          y: 24,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.09,
-          ease: 'power2.out'
-        });
+        // Platform links stay visible without scroll-trigger gating. A missed ScrollTrigger
+        // refresh could otherwise leave their opacity at 0 and create a large blank region.
 
         gsap.utils.toArray('section h2').forEach(heading => {
           gsap.from(heading, {
