@@ -759,6 +759,30 @@
       }
     }
 
+
+
+    /* MOBILE: prevent iOS Safari's automatic focus/double-tap zoom on option controls.
+       Keep desktop typography and the page's normal pinch-to-zoom accessibility intact. */
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+
+      #whole-tarts .custom-bake-btn,
+      #whole-tarts input,
+      #whole-tarts select,
+      #library-shelf .shelf-filter-btn,
+      #library-shelf .shelf-item button,
+      #bookingDrawer button,
+      #bookingDrawer input,
+      #bookingDrawer select,
+      #bookingDrawer textarea {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+    }
   </style>
 </head>
 <body>
