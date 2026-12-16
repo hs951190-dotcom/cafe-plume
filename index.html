@@ -761,21 +761,62 @@
 
 
 
-    /* MOBILE: prevent iOS Safari's automatic focus/double-tap zoom on option controls.
-       Keep desktop typography and the page's normal pinch-to-zoom accessibility intact. */
+    /* MOBILE: keep iOS Safari from changing page scale when users choose options.
+       Desktop styles and normal pinch-to-zoom accessibility remain untouched. */
     @media (max-width: 767px) {
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      html, body {
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+      }
+
+      /* Apply the no-double-tap-zoom gesture policy at section level too,
+         so taps on nested text/icons behave the same as taps on the buttons. */
+      #whole-tarts,
+      #library-shelf {
+        touch-action: manipulation;
+      }
+
       input:not([type="checkbox"]):not([type="radio"]),
       select,
       textarea {
         font-size: 16px !important;
       }
 
-      #whole-tarts .custom-bake-btn,
+      #whole-tarts input:not([type="checkbox"]):not([type="radio"]),
+      #whole-tarts select,
+      #whole-tarts textarea,
+      #library-shelf input:not([type="checkbox"]):not([type="radio"]),
+      #library-shelf select,
+      #library-shelf textarea,
+      #bookingDrawer input:not([type="checkbox"]):not([type="radio"]),
+      #bookingDrawer select,
+      #bookingDrawer textarea {
+        font-size: 16px !important;
+        line-height: 1.35;
+      }
+
+      #whole-tarts button,
+      #library-shelf button,
+      #bookingDrawer button {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
       #whole-tarts input,
       #whole-tarts select,
-      #library-shelf .shelf-filter-btn,
-      #library-shelf .shelf-item button,
-      #bookingDrawer button,
+      #whole-tarts textarea,
+      #library-shelf input,
+      #library-shelf select,
+      #library-shelf textarea,
       #bookingDrawer input,
       #bookingDrawer select,
       #bookingDrawer textarea {
@@ -3103,6 +3144,26 @@
     }, { passive: true });
 
     window.addEventListener('resize', () => window.requestAnimationFrame(initAllSlidingPills), { passive: true });
+
+    // On iOS Safari, controls can retain tap focus and cause an unwanted viewport
+    // scale/position snap. Let the normal click/change action finish, then release
+    // focus for non-editable options in these two mobile sections.
+    const isCoarseMobile = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (isCoarseMobile) {
+      document.addEventListener('click', (event) => {
+        const optionButton = event.target.closest('#whole-tarts button, #library-shelf button');
+        if (!optionButton) return;
+        window.requestAnimationFrame(() => {
+          if (document.activeElement === optionButton) optionButton.blur();
+        });
+      });
+
+      document.addEventListener('change', (event) => {
+        const changedControl = event.target;
+        if (!changedControl.matches('#whole-tarts select, #library-shelf select')) return;
+        window.requestAnimationFrame(() => changedControl.blur());
+      });
+    }
 
     // --------------------------------------------------------------------------
     // 9. INITIALIZE ON LOAD (ANIME.JS + GSAP SCROLLTRIGGER)
