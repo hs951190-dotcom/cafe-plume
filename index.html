@@ -549,12 +549,28 @@
         line-height: 1;
       }
       #mobileFloatingDock {
-        z-index: 70;
+        z-index: 80;
+        left: 50%;
+        right: auto;
         bottom: max(0.75rem, env(safe-area-inset-bottom));
+        width: min(42rem, calc(100vw - 1rem));
         max-width: calc(100vw - 1rem);
-        width: max-content;
+        min-width: 0;
         min-height: 2.9rem;
-        justify-content: center;
+        box-sizing: border-box;
+        justify-content: flex-start;
+        gap: 0.25rem;
+        padding: 0.4rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        scroll-behavior: smooth;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: 0.4rem;
+        touch-action: pan-x;
         background: color-mix(in srgb, var(--bg-elevated) 97%, transparent) !important;
         color: var(--text-primary) !important;
         border: 1px solid var(--border-strong) !important;
@@ -564,10 +580,19 @@
         -webkit-backdrop-filter: blur(18px) saturate(1.35);
         backdrop-filter: blur(18px) saturate(1.35);
       }
+      #mobileFloatingDock::-webkit-scrollbar { display: none; }
       #mobileFloatingDock .mobile-dock-link {
-        color: var(--text-primary);
-        padding: 0.55rem 0.7rem;
+        flex: 0 0 auto;
+        min-height: 2.15rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 0.68rem;
+        font-size: clamp(0.6rem, 2.25vw, 0.68rem);
+        line-height: 1.1;
+        text-align: center;
         text-shadow: none;
+        scroll-snap-align: center;
       }
       #mobileFloatingDock .mobile-dock-link.is-active {
         color: #fff !important;
@@ -575,11 +600,105 @@
       }
       .btn-magnetic { transform: none !important; }
     }
+    /* SECOND-PASS MOBILE POLISH: menu alignment + final-section spacing */
+    @media (max-width: 767px) {
+      /* Keep the French Delicacies heading and its filter controls on one clean left edge. */
+      #cube-menu {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+      }
+      #cube-menu > .flex.flex-col {
+        align-items: stretch;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+      #cube-menu > .flex.flex-col > div:first-child {
+        width: 100%;
+        max-width: none;
+      }
+      #cube-menu h2 {
+        max-width: 100%;
+        text-align: left;
+        font-size: clamp(2.05rem, 8.8vw, 2.45rem);
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      #cube-menu > .flex.flex-col > div:first-child > p {
+        max-width: 42rem;
+      }
+      #menuFilterTrack {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        gap: 0.35rem;
+        padding: 0.4rem;
+        border-radius: 1rem;
+        scroll-padding-inline: 0.4rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      #menuFilterTrack .menu-filter-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 0.65rem 0.8rem;
+        font-size: 0.68rem;
+        line-height: 1.15;
+      }
+      .bookshelf-grid-shell {
+        border-width: 6px;
+        border-radius: 16px;
+        padding: 0.75rem;
+      }
+      #menuCubbyGrid {
+        gap: 0.875rem;
+      }
+      #menuCubbyGrid > .menu-cubby {
+        min-width: 0;
+      }
+      #menuCubbyGrid .menu-cubby h3 {
+        font-size: 1.35rem;
+        line-height: 1.2;
+        overflow-wrap: break-word;
+      }
+      #menuCubbyGrid .menu-cubby .flex.items-start.justify-between > div:first-child {
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      #menuCubbyGrid .menu-cubby .flex.items-start.justify-between > span {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+
+      /* Remove the oversized vertical pause between the last section's stacked columns
+         and reduce the blank tail before the footer on phone screens. */
+      #find-us {
+        padding-top: 3rem;
+        padding-bottom: 2rem;
+      }
+      #find-us > .max-w-7xl {
+        gap: 1.5rem;
+      }
+      #find-us .grid.grid-cols-1.lg\:grid-cols-12 {
+        row-gap: 1.5rem;
+      }
+      #find-us .platform-cards-grid {
+        gap: 0.75rem;
+      }
+      #find-us .platform-card {
+        padding: 1rem;
+      }
+      footer.py-10 {
+        padding-top: 1.5rem;
+        padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+      }
+    }
+
     @media (max-width: 360px) {
       #mainHeader .nav-entrance:first-child .font-signboard { font-size: 0.72rem; }
       #mainHeader .nav-entrance:first-child .font-signboard + span { display: none; }
       #mainHeader .nav-entrance:last-child button[onclick="openBookingDrawer()"] { font-size: 0.6rem; }
-      #mobileFloatingDock .mobile-dock-link { padding-left: 0.55rem; padding-right: 0.55rem; }
+      #mobileFloatingDock .mobile-dock-link { padding-left: 0.52rem; padding-right: 0.52rem; font-size: 0.58rem; }
     }
     @media (hover: none), (pointer: coarse) {
       .plume-click-spark { display: none !important; }
@@ -670,11 +789,11 @@
        aria-label="Mobile section navigation"
        class="2xl:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 p-1.5 rounded-full backdrop-blur-lg border shadow-2xl max-w-[94vw] overflow-x-auto"
        style="background-color: color-mix(in srgb, var(--bg-elevated) 90%, transparent); border-color: var(--border-strong);">
-    <a href="#cube-menu" data-section="cube-menu" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Menu</a>
-    <a href="#whole-tarts" data-section="whole-tarts" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Tarts</a>
-    <a href="#interior-walkthrough" data-section="interior-walkthrough" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Rooms</a>
-    <a href="#library-shelf" data-section="library-shelf" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Books</a>
-    <a href="#find-us" data-section="find-us" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Visit</a>
+    <a href="#cube-menu" data-section="cube-menu" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Cube-Shelf Menu</a>
+    <a href="#whole-tarts" data-section="whole-tarts" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Whole Tarts</a>
+    <a href="#interior-walkthrough" data-section="interior-walkthrough" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">The Reading Room</a>
+    <a href="#library-shelf" data-section="library-shelf" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Books &amp; Games</a>
+    <a href="#find-us" data-section="find-us" class="mobile-dock-link px-3 py-1.5 rounded-full text-[11px] font-semibold whitespace-nowrap transition-colors">Indiranagar Map</a>
   </nav>
 
   <!-- ==========================================================================
@@ -2793,6 +2912,7 @@
     }
 
     const SPY_SECTIONS = ['cube-menu', 'whole-tarts', 'interior-walkthrough', 'library-shelf', 'find-us'];
+    let lastMobileDockActiveId = null;
 
     function updateNavbarScrollSpy() {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
@@ -2831,9 +2951,23 @@
         }
       }
 
+      const mobileDock = document.getElementById('mobileFloatingDock');
+      let activeDockLink = null;
       document.querySelectorAll('.mobile-dock-link').forEach(link => {
-        link.classList.toggle('is-active', link.getAttribute('data-section') === activeId);
+        const isActive = link.getAttribute('data-section') === activeId;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) activeDockLink = link;
       });
+
+      // Keep the current section link in view inside the horizontally scrollable phone dock.
+      if (mobileDock && activeDockLink && activeId !== lastMobileDockActiveId) {
+        const targetLeft = activeDockLink.offsetLeft - (mobileDock.clientWidth - activeDockLink.offsetWidth) / 2;
+        mobileDock.scrollTo({
+          left: Math.max(0, targetLeft),
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+        });
+      }
+      lastMobileDockActiveId = activeId;
     }
 
     function initAllSlidingPills() {
